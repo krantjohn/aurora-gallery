@@ -4052,6 +4052,7 @@ async function loadSettings() {
     }
 
     updateAdminVisibility();
+    loadMagicLinkInfo();
     if (window.lucide) lucide.createIcons();
   } catch (e) {
     console.error(e);
@@ -4063,19 +4064,19 @@ function toggleAuthModeUI(isPrivate) {
   const desc = document.getElementById('auth-mode-desc');
   if (isPrivate) {
     if (badge) {
-      badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30';
-      badge.innerText = '私有模式';
+      badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-pink-500/20 text-pink-700 border border-pink-500/30';
+      badge.innerText = '私有模式 (已开启限制)';
     }
     if (desc) {
-      desc.innerHTML = `• <b>当前模式</b>：私有模式，未授权访问返回 404。<br>• <b>访问方式</b>：使用下方链接授权新设备。`;
+      desc.innerHTML = `• <b>当前状态</b>：未授权访问直接返回 404 隐形阻断。<br>• <b>新设备访问</b>：请复制下方密钥链接打开一次即可授权。`;
     }
   } else {
     if (badge) {
-      badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-      badge.innerText = '公开模式';
+      badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-700 border border-emerald-500/30';
+      badge.innerText = '公开模式 (未开启限制)';
     }
     if (desc) {
-      desc.innerHTML = `• <b>当前模式</b>：公开模式，任何人可直接访问。<br>• <b>切换方式</b>：可随时切换为私有模式。`;
+      desc.innerHTML = `• <b>当前状态</b>：全网公开，任何访客无需密钥可直接浏览。`;
     }
   }
 }

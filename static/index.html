@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AURORA · 图片画廊</title>
+  
+  <!-- Anti-Leak & Anti-Crawler Security Shield -->
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  
+  <link rel="stylesheet" href="static/css/tailwind.min.css?v=20260907_sfw_v1">
+  <link rel="stylesheet" href="static/css/app.css?v=20260909_usr_v7">
+  
+  <!-- Premium Modern Typography System (Asynchronous non-blocking to eliminate network timeout delays) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Space+Grotesk:wght@500;600;700&display=swap">
+  </noscript>
+  
+  <!-- Local High-Speed Lucide Icons (Zero CDN latency) -->
+  <script src="static/js/lucide.min.js"></script>
+</head>
+<body class="wallpaper-miku text-[#0f172a] min-h-screen flex flex-col font-sans selection:bg-sky-500 selection:text-white antialiased">
+  
+  <!-- Dynamic Video Wallpaper Background Layer -->
+  <div id="video-bg-container" class="video-bg-container is-hidden">
+    <video id="bg-video" class="video-bg-media" autoplay loop muted playsinline preload="auto" poster="static/wallpapers/shaou_cake_preview.jpg">
+      <source id="bg-video-source" src="static/wallpapers/shaou_cake.mp4" type="video/mp4">
+    </video>
+  </div>
+  
+  <!-- Atmospheric Backgrounds -->
+  <div class="noise-bg"></div>
+  <div class="glow-sphere"></div>
+  <div class="glow-sphere-2"></div>
+
+  <!-- ====================================================================
+       TRANSLUCENT FROSTED ACRYLIC GLASS LEFT SIDEBAR
+       ==================================================================== -->
+  <aside id="endfield-sidebar" class="tactical-endfield-sidebar flex-col select-none">
+    
+    <!-- Brand Header -->
+    <div class="p-5 border-b border-slate-200/60 flex items-center gap-3 bg-white/40">
+      <a href="/" onclick="navigate('home', event)" class="flex items-center gap-3 group text-decoration-none flex-1">
+        <div class="relative w-10 h-10 shrink-0 flex items-center justify-center">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center shadow-md shadow-sky-500/25 transition-transform group-hover:scale-105">
+            <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+          </div>
+        </div>
+        <div class="overflow-hidden flex-1">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-extrabold tracking-widest text-[#0f172a] text-sm">AURORA</span>
+          </div>
+          <div class="text-xs text-slate-500 tracking-wider truncate flex items-center gap-1 mt-0.5 font-medium">
+            <span>动漫图片画廊</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Navigation Menu Body -->
+    <div class="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-5 scrollbar-thin">
+      
+      <!-- Section 1: Main SPA Navigation -->
+      <div class="flex flex-col gap-1">
+        <div class="px-3 pb-1 text-xs font-bold text-slate-400 tracking-wider">
+          导航
+        </div>
+        
+        <button onclick="navigate('home')" id="nav-home" class="endfield-nav-btn active group">
+          <div class="endfield-nav-indicator"></div>
+          <i data-lucide="compass" class="w-4 h-4 endfield-nav-icon"></i>
+          <span class="endfield-nav-text">首页</span>
+        </button>
+
+        <button onclick="navigate('characters')" id="nav-characters" class="endfield-nav-btn group">
+          <div class="endfield-nav-indicator"></div>
+          <i data-lucide="users" class="w-4 h-4 endfield-nav-icon"></i>
+          <span class="endfield-nav-text">角色库</span>
+        </button>
+
+        <button onclick="navigate('favorites')" id="nav-favorites" class="endfield-nav-btn group">
+          <div class="endfield-nav-indicator"></div>
+          <i data-lucide="heart" class="w-4 h-4 endfield-nav-icon"></i>
+          <span class="endfield-nav-text">收藏夹</span>
+        </button>
+
+        <button onclick="navigate('settings')" id="nav-settings" class="endfield-nav-btn group">
+          <div class="endfield-nav-indicator"></div>
+          <i data-lucide="settings" class="w-4 h-4 endfield-nav-icon"></i>
+          <span class="endfield-nav-text">设置</span>
+        </button>
+      </div>
+
+      <!-- Section 2: Integrated 3-Game Fast-Access Sectors -->
+      <div class="flex flex-col gap-1.5 pt-3 border-t border-slate-200/60">
+        <div class="px-3 pb-1 text-xs font-bold text-slate-400 tracking-wider">
+          游戏专区
+        </div>
+
+        <button onclick="openGameRosterModal('wuthering_waves')" class="endfield-sector-btn endfield-sector-ww group" title="打开鸣潮角色全量图鉴">
+          <div class="w-7 h-7 rounded-lg bg-amber-100/80 border border-amber-200/80 flex items-center justify-center text-amber-600 font-bold text-xs shrink-0 group-hover:scale-105 transition-transform">
+            <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-600"></i>
+          </div>
+          <span class="text-xs font-semibold text-slate-700 group-hover:text-amber-700 transition-colors flex-1 text-left">鸣潮</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 transition-colors"></i>
+        </button>
+
+        <button onclick="openGameRosterModal('blue_archive')" class="endfield-sector-btn endfield-sector-ba group" title="打开蔚蓝档案角色全量图鉴">
+          <div class="w-7 h-7 rounded-lg bg-sky-100/80 border border-sky-200/80 flex items-center justify-center text-sky-600 font-bold text-xs shrink-0 group-hover:scale-105 transition-transform">
+            <i data-lucide="crosshair" class="w-3.5 h-3.5 text-sky-600"></i>
+          </div>
+          <span class="text-xs font-semibold text-slate-700 group-hover:text-sky-700 transition-colors flex-1 text-left">蔚蓝档案</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-600 transition-colors"></i>
+        </button>
+
+        <button onclick="openGameRosterModal('endfield')" class="endfield-sector-btn endfield-sector-ef group" title="打开明日方舟：终末地角色全量图鉴">
+          <div class="w-7 h-7 rounded-lg bg-orange-100/80 border border-orange-200/80 flex items-center justify-center text-orange-600 font-bold text-xs shrink-0 group-hover:scale-105 transition-transform">
+            <i data-lucide="shield" class="w-3.5 h-3.5 text-orange-600"></i>
+          </div>
+          <span class="text-xs font-semibold text-slate-700 group-hover:text-orange-700 transition-colors flex-1 text-left">终末地</span>
+          <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400 group-hover:text-orange-600 transition-colors"></i>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="p-3 border-t border-slate-200/60 bg-white/40 flex flex-col gap-2">
+      <!-- Desktop Sidebar User Profile & Auth Section -->
+      <div id="sidebar-user-container" class="mb-1"></div>
+
+      <!-- Quick Wallpaper Switcher -->
+      <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/75 border border-slate-200/80 text-xs shadow-sm">
+        <div class="flex items-center gap-2 overflow-hidden">
+          <i data-lucide="clapperboard" class="w-4 h-4 text-sky-600 shrink-0"></i>
+          <span id="sidebar-wallpaper-name" class="font-bold text-[#0f172a] truncate">初音未来 (静态)</span>
+        </div>
+        <button onclick="cycleWallpaper(event)" class="text-[11px] text-sky-600 hover:text-sky-800 font-bold px-2 py-0.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200/60 transition-colors shrink-0 active:scale-95" title="快速切换壁纸">
+          切换
+        </button>
+      </div>
+
+      <div id="sidebar-rating-badge" class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/70 border border-slate-200/80 text-xs">
+        <div class="flex items-center gap-2">
+          <span id="top-rating-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="top-rating-text" class="text-xs font-bold text-emerald-700">全年龄</span>
+        </div>
+        <span class="text-[10px] text-slate-400 font-medium">分级模式</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Mobile Top Header Bar (Mobile only) -->
+  <header id="mobile-top-bar" class="md:hidden fixed top-0 inset-x-0 h-14 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-200/80 px-4 flex items-center justify-between shadow-sm">
+    <a href="/" onclick="navigate('home', event)" class="flex items-center gap-2.5">
+      <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center shadow-sm">
+        <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+      </div>
+      <span class="font-display font-bold tracking-wider text-[#0f172a] text-sm">AURORA</span>
+    </a>
+    <div class="flex items-center gap-2">
+
+      <div id="mobile-top-user-btn"></div>
+      <!-- Mobile Drawer Hamburger Toggle -->
+      <button onclick="toggleMobileSidebarDrawer()" class="p-1.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 hover:text-[#0f172a] transition-colors" aria-label="打开导航菜单">
+        <i data-lucide="menu" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Sidebar Drawer Backdrop & Drawer -->
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm hidden opacity-0 md:hidden" onclick="closeMobileSidebarDrawer()">
+    <div id="mobile-drawer-content" class="w-72 max-w-[85vw] h-full bg-white/95 backdrop-blur-2xl border-r border-slate-200/80 flex flex-col -translate-x-full shadow-2xl text-[#0f172a]" onclick="event.stopPropagation()">
+      <!-- Drawer Header with close button -->
+      <div class="p-4 border-b border-slate-200/80 flex items-center justify-between bg-white/60">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-cyan-500 flex items-center justify-center shadow-sm">
+            <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-[#0f172a] text-sm">AURORA</div>
+            <div class="text-[11px] text-slate-500">动漫图片画廊</div>
+          </div>
+        </div>
+        <button onclick="closeMobileSidebarDrawer()" class="p-1.5 rounded-lg text-slate-400 hover:text-[#0f172a] hover:bg-slate-100 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer User Profile & Auth Section -->
+      <div id="mobile-drawer-user-container" class="p-3 border-b border-slate-200/60 bg-slate-50/50"></div>
+
+      <!-- Drawer Links & Sectors -->
+      <div class="flex-1 overflow-y-auto p-4 flex flex-col gap-5">
+        <div class="flex flex-col gap-1">
+          <div class="text-xs font-bold text-slate-400 tracking-wider pb-1">导航</div>
+          <button onclick="navigate('home')" class="endfield-nav-btn active group" id="drawer-nav-home">
+            <div class="endfield-nav-indicator"></div>
+            <i data-lucide="compass" class="w-4 h-4 endfield-nav-icon"></i>
+            <span class="endfield-nav-text">首页</span>
+          </button>
+          <button onclick="navigate('characters')" class="endfield-nav-btn group" id="drawer-nav-characters">
+            <div class="endfield-nav-indicator"></div>
+            <i data-lucide="users" class="w-4 h-4 endfield-nav-icon"></i>
+            <span class="endfield-nav-text">角色库</span>
+          </button>
+          <button onclick="navigate('favorites')" class="endfield-nav-btn group" id="drawer-nav-favorites">
+            <div class="endfield-nav-indicator"></div>
+            <i data-lucide="heart" class="w-4 h-4 endfield-nav-icon"></i>
+            <span class="endfield-nav-text">收藏夹</span>
+          </button>
+          <button onclick="navigate('settings')" class="endfield-nav-btn group" id="drawer-nav-settings">
+            <div class="endfield-nav-indicator"></div>
+            <i data-lucide="settings" class="w-4 h-4 endfield-nav-icon"></i>
+            <span class="endfield-nav-text">设置</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-2 pt-2 border-t border-slate-200/80">
+          <div class="text-xs font-bold text-slate-400 tracking-wider pb-1">游戏专区</div>
+          <button onclick="openGameRosterModal('wuthering_waves'); closeMobileSidebarDrawer();" class="endfield-sector-btn endfield-sector-ww">
+            <span class="w-6 h-6 rounded bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0"><i data-lucide="zap" class="w-3.5 h-3.5 text-amber-600"></i></span>
+            <span class="text-xs font-semibold text-slate-700">鸣潮</span>
+          </button>
+          <button onclick="openGameRosterModal('blue_archive'); closeMobileSidebarDrawer();" class="endfield-sector-btn endfield-sector-ba">
+            <span class="w-6 h-6 rounded bg-sky-100 text-sky-700 flex items-center justify-center text-xs font-bold shrink-0"><i data-lucide="crosshair" class="w-3.5 h-3.5 text-sky-600"></i></span>
+            <span class="text-xs font-semibold text-slate-700">蔚蓝档案</span>
+          </button>
+          <button onclick="openGameRosterModal('endfield'); closeMobileSidebarDrawer();" class="endfield-sector-btn endfield-sector-ef">
+            <span class="w-6 h-6 rounded bg-orange-100 text-orange-700 flex items-center justify-center text-xs font-bold shrink-0"><i data-lucide="shield" class="w-3.5 h-3.5 text-orange-600"></i></span>
+            <span class="text-xs font-semibold text-slate-700">终末地</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Layout Column (Offset on desktop for Left Sidebar) -->
+  <div class="endfield-main-layout flex-1 flex flex-col min-h-screen w-full">
+    
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pt-20 md:pt-8 pb-28 md:pb-8 relative z-10">
+    
+    <!-- ====================================================================
+         VIEW 1: 首页搜索与任务大厅 (HOME VIEW)
+         ==================================================================== -->
+    <section id="view-home" class="spa-view active flex flex-col gap-8">
+      
+      <!-- Hero Search Section (Endfield Frosted Crystal Glass) -->
+      <div class="hero-search-card relative overflow-hidden rounded-3xl p-5 sm:p-8 endfield-sheen-wrap">
+        
+        <!-- Subtle Ambient Background Glow inside Hero -->
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-sky-200/30 rounded-full blur-3xl pointer-events-none -z-0"></div>
+        <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-cyan-100/30 rounded-full blur-3xl pointer-events-none -z-0"></div>
+
+        <!-- Header Text Block -->
+        <div class="relative z-10 max-w-3xl">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100/90 border border-sky-300/60 text-sky-800 text-[11px] font-bold mb-2.5 tracking-wider shadow-2xs">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-600"></i>
+            <span>AURORA 画廊</span>
+          </div>
+          <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-tight font-sans">
+            输入角色名称，抓取画作
+          </h2>
+        </div>
+
+        <!-- Interactive Search & Action Console -->
+        <div class="relative z-10 mt-5 flex flex-col gap-4">
+          
+          <!-- Primary Search Input Box -->
+          <div class="hero-search-input-wrap relative w-full flex items-center bg-white/95 rounded-2xl border border-sky-200/90 shadow-sm focus-within:border-sky-500 focus-within:ring-4 focus-within:ring-sky-500/15 focus-within:shadow-md transition-all px-3.5 sm:px-4 py-1.5 sm:py-2">
+            <div class="w-8 h-8 rounded-xl bg-sky-50 flex items-center justify-center mr-2.5 shrink-0 select-none">
+              <i data-lucide="search" class="w-4 h-4 text-sky-600"></i>
+            </div>
+            <input 
+              type="text" 
+              id="search-input"
+              placeholder="输入角色名称，如：初音未来 / 今汐 / 佩丽卡..."
+              class="hero-search-field w-full py-2.5 sm:py-3 bg-transparent text-[#0f172a] text-sm sm:text-base font-sans font-medium outline-none placeholder:text-slate-400 min-w-0"
+              onkeypress="if(event.key==='Enter') startSearch()"
+              oninput="toggleSearchClearBtn(this.value)"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+            />
+            <button 
+              type="button" 
+              id="btn-clear-search" 
+              onclick="clearSearchInput()" 
+              class="hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors cursor-pointer mr-1" 
+              aria-label="清空输入"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Controls & Submit Toolbar -->
+          <div class="hero-controls-bar flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            
+            <!-- Left Controls: Quantity Selector & Rating Toggle -->
+            <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap shrink-0">
+              
+              <!-- Quantity Selector Pill (Aurora Custom Dropdown) -->
+              <div class="custom-dropdown-container relative flex items-center shrink-0">
+                <div class="hero-dropdown-box flex items-center bg-white/95 hover:bg-white border border-slate-200/90 hover:border-sky-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 shadow-2xs transition-all h-10">
+                  <button 
+                    type="button" 
+                    id="btn-trigger-search-limit"
+                    onclick="toggleCustomDropdown('search-limit')" 
+                    class="flex items-center gap-2 bg-transparent text-[#0f172a] font-sans font-bold text-xs outline-none cursor-pointer border-0 select-none whitespace-nowrap"
+                  >
+                    <i data-lucide="layers" class="w-4 h-4 text-sky-500 shrink-0"></i>
+                    <span id="label-search-limit" class="whitespace-nowrap font-bold text-slate-800">50 张</span>
+                    <i data-lucide="chevron-down" id="arrow-search-limit" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200 shrink-0"></i>
+                  </button>
+
+                  <div id="search-custom-limit-wrap" class="hidden items-center pl-2 border-l border-slate-200 ml-2">
+                    <input 
+                      type="number" 
+                      id="search-custom-limit" 
+                      min="1" 
+                      max="300" 
+                      value="20" 
+                      placeholder="数量" 
+                      class="w-14 px-1.5 py-0.5 rounded-md bg-white border border-sky-300 text-[#0f172a] font-mono text-xs outline-none text-center font-bold" 
+                    />
+                    <span class="text-slate-500 text-xs ml-1 font-medium select-none">张</span>
+                  </div>
+                </div>
+
+                <!-- Custom Dropdown Menu Popover -->
+                <div 
+                  id="menu-search-limit" 
+                  class="custom-dropdown-popover hidden absolute left-0 top-full mt-1.5 z-50 w-44 rounded-2xl bg-white/95 backdrop-blur-xl border border-sky-200/90 p-1.5 shadow-xl shadow-sky-950/15 flex flex-col gap-0.5"
+                >
+                  <button type="button" onclick="selectCustomDropdownOption('search-limit', '10', '10 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="10">
+                    <span>10 张</span>
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+                  </button>
+                  <button type="button" onclick="selectCustomDropdownOption('search-limit', '20', '20 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="20">
+                    <span>20 张</span>
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+                  </button>
+                  <button type="button" onclick="selectCustomDropdownOption('search-limit', '30', '30 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="30">
+                    <span>30 张</span>
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+                  </button>
+                  <button type="button" onclick="selectCustomDropdownOption('search-limit', '50', '50 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 flex items-center justify-between transition-colors cursor-pointer active" data-val="50">
+                    <span>50 张</span>
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600"></i>
+                  </button>
+                  <button type="button" onclick="selectCustomDropdownOption('search-limit', '100', '100 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="100">
+                    <span>100 张</span>
+                    <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+                  </button>
+                  <div class="h-px bg-slate-100 my-1"></div>
+                  <button type="button" onclick="selectCustomDropdownOption('search-limit', 'custom', '自定义...')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="custom">
+                    <span>自定义数量...</span>
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5 text-slate-400"></i>
+                  </button>
+                </div>
+                <input type="hidden" id="search-limit" value="50">
+              </div>
+
+            </div>
+
+            <!-- Right Action: Start Crawling Button -->
+            <button 
+              onclick="startSearch()" 
+              id="btn-start-search"
+              class="h-10 px-7 rounded-xl bg-gradient-to-r from-sky-500 via-sky-600 to-cyan-600 hover:from-sky-600 hover:to-cyan-700 text-white font-sans font-bold text-sm tracking-wide flex items-center justify-center gap-2 shadow-md shadow-sky-500/25 active:scale-[0.98] transition-all shrink-0 whitespace-nowrap cursor-pointer"
+            >
+              <i data-lucide="sparkles" class="w-4 h-4 text-sky-200"></i>
+              <span>开始抓取</span>
+            </button>
+
+          </div>
+
+          <!-- Quick Recommendation Chips (Horizontally scrollable on mobile, wrapping on desktop) -->
+          <div class="hero-recommendations-wrap mt-2 pt-3.5 border-t border-slate-200/60 flex items-center gap-2.5 text-xs">
+            <span class="text-slate-400 text-xs font-semibold flex items-center gap-1 shrink-0 select-none">
+              <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-500"></i>
+              <span>推荐:</span>
+            </span>
+            <div class="flex items-center gap-2 overflow-x-auto scrollbar-none py-1 -mx-1 px-1 sm:flex-wrap">
+              <button type="button" onclick="quickFillSearch('初音未来')" class="hero-chip-btn px-3 py-1.5 rounded-xl bg-white/90 hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/80 hover:border-sky-300 font-medium text-xs whitespace-nowrap transition-all shadow-2xs active:scale-95 cursor-pointer">初音未来</button>
+              <button type="button" onclick="quickFillSearch('今汐')" class="hero-chip-btn px-3 py-1.5 rounded-xl bg-white/90 hover:bg-amber-50 text-slate-700 hover:text-amber-800 border border-slate-200/80 hover:border-amber-300 font-medium text-xs whitespace-nowrap transition-all shadow-2xs active:scale-95 cursor-pointer">今汐</button>
+              <button type="button" onclick="quickFillSearch('圣园未花')" class="hero-chip-btn px-3 py-1.5 rounded-xl bg-white/90 hover:bg-pink-50 text-slate-700 hover:text-pink-700 border border-slate-200/80 hover:border-pink-300 font-medium text-xs whitespace-nowrap transition-all shadow-2xs active:scale-95 cursor-pointer">圣园未花</button>
+              <button type="button" onclick="quickFillSearch('佩丽卡')" class="hero-chip-btn px-3 py-1.5 rounded-xl bg-white/90 hover:bg-orange-50 text-slate-700 hover:text-orange-800 border border-slate-200/80 hover:border-orange-300 font-medium text-xs whitespace-nowrap transition-all shadow-2xs active:scale-95 cursor-pointer">佩丽卡</button>
+              <button type="button" onclick="quickFillSearch('小鸟游星野')" class="hero-chip-btn px-3 py-1.5 rounded-xl bg-white/90 hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/80 hover:border-sky-300 font-medium text-xs whitespace-nowrap transition-all shadow-2xs active:scale-95 cursor-pointer">小鸟游星野</button>
+              <button type="button" onclick="quickFillSearch('洛琪希')" class="hero-chip-btn px-3 py-1.5 rounded-xl bg-white/90 hover:bg-blue-50 text-slate-700 hover:text-blue-800 border border-slate-200/80 hover:border-blue-300 font-medium text-xs whitespace-nowrap transition-all shadow-2xs active:scale-95 cursor-pointer">洛琪希</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Live Tasks Workbench & History -->
+      <div>
+        <div class="tasks-header-card px-4 py-2.5 rounded-xl flex items-center justify-between shadow-sm mb-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4 text-sky-600"></i>
+            <h3 class="text-sm font-bold tracking-wide text-[#0f172a]">抓取任务</h3>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="clearAllFinishedTasks()" class="text-xs font-medium text-slate-500 hover:text-red-500 flex items-center gap-1 transition-all" title="清空记录">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 清空记录
+            </button>
+            <button onclick="loadRecentTasks()" class="text-xs font-bold text-sky-700 hover:text-sky-900 flex items-center gap-1 transition-all">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 刷新
+            </button>
+          </div>
+        </div>
+
+        <div id="tasks-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Live task items rendered via JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ====================================================================
+         VIEW 2: 角色详情与图片筛选工作台 (CHARACTER WORKBENCH VIEW)
+         ==================================================================== -->
+    <section id="view-character" class="spa-view hidden flex flex-col gap-6">
+      
+      <!-- Character Quick Navigation Pills Ribbon -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none" id="char-nav-ribbon">
+        <!-- Injected dynamically: Pills for each character in library -->
+      </div>
+
+      <!-- Character Header Banner -->
+      <div class="character-header-banner p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5 text-[#0f172a]">
+        <div class="flex items-center gap-4">
+          <button onclick="navigate('characters')" class="p-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 transition-all shadow-sm" title="返回角色库">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <h2 id="gallery-char-title" class="text-2xl sm:text-3xl font-extrabold text-[#0f172a] font-sans font-bold">--</h2>
+            </div>
+            <div class="text-xs text-slate-600 mt-2 flex items-center gap-4 flex-wrap font-medium">
+              <span>待选：<strong id="gallery-count-candidates" class="text-sky-600 font-bold">0</strong> 张</span>
+              <span>已收藏：<strong id="gallery-count-favorites" class="text-emerald-600 font-bold">0</strong> 张</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Actions -->
+        <div class="flex items-center gap-2 flex-wrap">
+
+
+          <!-- Quantity Selector & Custom Input (Aurora Custom Dropdown) -->
+          <div class="custom-dropdown-container relative flex items-center">
+            <div class="flex items-center bg-white border border-slate-200/90 hover:border-sky-300 p-1 rounded-xl text-xs font-medium shadow-2xs transition-all">
+              <button 
+                type="button" 
+                id="btn-trigger-top-batch-limit"
+                onclick="toggleCustomDropdown('top-batch-limit')" 
+                class="flex items-center gap-1.5 bg-white text-[#0f172a] font-bold px-2 py-1 outline-none cursor-pointer rounded-lg border-0 select-none"
+              >
+                <span id="label-top-batch-limit">50 张</span>
+                <i data-lucide="chevron-down" id="arrow-top-batch-limit" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200"></i>
+              </button>
+
+              <div id="top-custom-limit-wrap" class="hidden items-center pl-1 pr-1.5 border-l border-slate-200 ml-1">
+                <input 
+                  type="number" 
+                  id="top-custom-limit" 
+                  min="1" 
+                  max="300" 
+                  value="20" 
+                  onchange="syncCustomBatchLimit(this.value, 'top')"
+                  oninput="syncCustomBatchLimit(this.value, 'top')"
+                  class="w-14 px-1.5 py-1 rounded-md bg-sky-50 border border-sky-300 text-[#0f172a] font-mono text-xs outline-none text-center font-bold" 
+                />
+                <span class="text-slate-500 text-xs ml-1 font-medium">张</span>
+              </div>
+            </div>
+
+            <!-- Custom Dropdown Menu Popover -->
+            <div 
+              id="menu-top-batch-limit" 
+              class="custom-dropdown-popover hidden absolute right-0 top-full mt-1.5 z-50 w-44 rounded-2xl bg-white/95 backdrop-blur-xl border border-sky-200/90 p-1.5 shadow-xl shadow-sky-950/15 flex flex-col gap-0.5"
+            >
+              <button type="button" onclick="selectCustomDropdownOption('top-batch-limit', '10', '10 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="10">
+                <span>10 张</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+              </button>
+              <button type="button" onclick="selectCustomDropdownOption('top-batch-limit', '20', '20 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="20">
+                <span>20 张</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+              </button>
+              <button type="button" onclick="selectCustomDropdownOption('top-batch-limit', '30', '30 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="30">
+                <span>30 张</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+              </button>
+              <button type="button" onclick="selectCustomDropdownOption('top-batch-limit', '50', '50 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 flex items-center justify-between transition-colors cursor-pointer active" data-val="50">
+                <span>50 张</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600"></i>
+              </button>
+              <button type="button" onclick="selectCustomDropdownOption('top-batch-limit', '100', '100 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="100">
+                <span>100 张</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+              </button>
+              <div class="h-px bg-slate-100 my-1"></div>
+              <button type="button" onclick="selectCustomDropdownOption('top-batch-limit', 'custom', '自定义...')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="custom">
+                <span>自定义数量...</span>
+                <i data-lucide="edit-3" class="w-3.5 h-3.5 text-slate-400"></i>
+              </button>
+            </div>
+            <input type="hidden" id="top-batch-limit" value="50">
+          </div>
+
+          <button onclick="triggerFetchNextBatch()" id="btn-fetch-next" class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white font-semibold text-xs flex items-center gap-2 transition-all active:scale-95 shadow-sm">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> <span id="top-btn-fetch-text">抓取下一批</span>
+          </button>
+          <button onclick="openCleanupModal()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-600 text-xs font-semibold flex items-center gap-1.5 transition-all active:scale-95 shadow-sm" title="清理未收藏的待选图片">
+            <i data-lucide="trash-2" class="w-4 h-4"></i> 清理待选
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls & Layout Switcher Toolbar -->
+      <div class="gallery-toolbar-card p-2.5 sm:p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-3 shadow-sm text-[#0f172a]">
+        
+        <!-- Row 1 on mobile: Quick Select (Left) & Layout Switcher (Right) -->
+        <div class="flex items-center justify-between gap-2 w-full md:w-auto">
+          <!-- Quick Select Controls -->
+          <div class="flex items-center gap-1.5 font-medium text-xs">
+            <button onclick="selectAllImages(true)" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 flex items-center gap-1 transition-all border border-sky-200 font-bold">
+              <i data-lucide="check-square" class="w-3.5 h-3.5 text-sky-600"></i> 全选
+            </button>
+            <button onclick="selectAllImages(false)" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 flex items-center gap-1 transition-all border border-slate-200">
+              <i data-lucide="square" class="w-3.5 h-3.5"></i> 取消
+            </button>
+          </div>
+
+          <!-- Layout Switcher -->
+          <div class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200 text-xs font-medium">
+            <button onclick="setLayoutMode('single')" id="btn-layout-single" class="px-2.5 py-1.5 rounded-lg font-semibold text-sky-700 bg-white shadow-sm flex items-center gap-1" title="单列大图">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">单列</span>
+            </button>
+            <button onclick="setLayoutMode('2col')" id="btn-layout-2col" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-[#0f172a] flex items-center gap-1" title="双列">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">双列</span>
+            </button>
+            <button onclick="setLayoutMode('masonry')" id="btn-layout-masonry" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-[#0f172a] flex items-center gap-1" title="瀑布流网格">
+              <i data-lucide="grid" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">网格</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Row 2 on mobile: Horizontally scrollable status & rating chips -->
+        <div class="flex items-center gap-2 overflow-x-auto scrollbar-none pb-0.5 -mx-0.5 px-0.5 flex-nowrap w-full md:w-auto">
+          <div class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200 text-xs font-medium shrink-0">
+            <button onclick="filterGalleryStatus('all', this)" class="gallery-tab-btn active px-2.5 py-1 rounded-lg font-semibold text-sky-700 bg-white shadow-sm whitespace-nowrap">全部 (<span id="tab-cnt-all">0</span>)</button>
+            <button onclick="filterGalleryStatus('pending', this)" class="gallery-tab-btn px-2.5 py-1 rounded-lg font-medium text-slate-600 hover:text-[#0f172a] whitespace-nowrap">待选 (<span id="tab-cnt-pending">0</span>)</button>
+            <button onclick="filterGalleryStatus('saved', this)" class="gallery-tab-btn px-2.5 py-1 rounded-lg font-medium text-slate-600 hover:text-[#0f172a] whitespace-nowrap">已收藏 (<span id="tab-cnt-saved">0</span>)</button>
+          </div>
+
+
+        </div>
+
+      </div>
+
+      <!-- Batch Fast Switcher Jump Ribbon (Auto-populated when 2+ batches exist) -->
+      <div id="batch-switcher-bar" class="hidden flex items-center justify-between gap-3 px-4 py-2 rounded-2xl bg-white/90 border border-sky-200 backdrop-blur-md shadow-sm text-[#0f172a]">
+        <div class="flex items-center gap-2 text-xs font-medium text-slate-500 shrink-0">
+          <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-600"></i>
+          <span>批次速览:</span>
+        </div>
+        <div id="batch-nav-pills-container" class="batch-switcher-container">
+          <!-- Injected dynamically via JS: [ 第 1 批 (50) ] [ 第 2 批 (50) ] ... -->
+        </div>
+      </div>
+
+      <!-- Main Image Feed Container (Dynamic Layout: single / 2col / masonry) -->
+      <div id="gallery-feed-container" class="single-feed-container">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Bottom Next Batch Action Card -->
+      <div id="bottom-next-batch-container" class="next-batch-action-card mt-8 mb-12 flex flex-col items-center justify-center gap-4 p-6 sm:p-8 shadow-md text-[#0f172a]">
+        <div class="flex items-center gap-2 text-sky-700 font-medium text-xs font-bold">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>抓取下一批</span>
+        </div>
+        <div class="flex items-center gap-3 flex-wrap justify-center">
+          <div class="custom-dropdown-container relative flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-medium text-xs text-slate-700">
+            <span class="text-slate-500">单批数量:</span>
+            <button 
+              type="button" 
+              id="btn-trigger-next-batch-limit"
+              onclick="toggleCustomDropdown('next-batch-limit')" 
+              class="flex items-center gap-1.5 bg-white text-[#0f172a] font-bold px-2 py-1 outline-none cursor-pointer rounded-lg border border-slate-200 select-none shadow-2xs hover:border-sky-300 transition-all"
+            >
+              <span id="label-next-batch-limit">50 张</span>
+              <i data-lucide="chevron-down" id="arrow-next-batch-limit" class="w-3.5 h-3.5 text-slate-400 transition-transform duration-200"></i>
+            </button>
+
+            <div id="bottom-custom-limit-wrap" class="hidden items-center pl-1 border-l border-slate-200 ml-1">
+              <input 
+                type="number" 
+                id="bottom-custom-limit" 
+                min="1" 
+                max="300" 
+                value="20" 
+                onchange="syncCustomBatchLimit(this.value, 'bottom')"
+                oninput="syncCustomBatchLimit(this.value, 'bottom')"
+                class="w-16 px-2 py-1 rounded-lg bg-white border border-sky-300 text-[#0f172a] font-mono text-xs outline-none text-center font-bold" 
+              />
+              <span class="text-slate-500 text-xs ml-1 font-medium">张</span>
+            </div>
+
+            <!-- Custom Dropdown Menu Popover -->
+            <div 
+              id="menu-next-batch-limit" 
+              class="custom-dropdown-popover hidden absolute left-1/2 -translate-x-1/2 bottom-full mb-2 z-50 w-44 rounded-2xl bg-white/95 backdrop-blur-xl border border-sky-200/90 p-1.5 shadow-xl shadow-sky-950/15 flex flex-col gap-0.5"
+            >
+              <button type="button" onclick="selectCustomDropdownOption('next-batch-limit', '10', '10 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="10">
+                <span>10 张</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+              </button>
+              <button type="button" onclick="selectCustomDropdownOption('next-batch-limit', '20', '20 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="20">
+                <span>20 张</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+              </button>
+              <button type="button" onclick="selectCustomDropdownOption('next-batch-limit', '30', '30 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="30">
+                <span>30 张</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+              </button>
+              <button type="button" onclick="selectCustomDropdownOption('next-batch-limit', '50', '50 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 flex items-center justify-between transition-colors cursor-pointer active" data-val="50">
+                <span>50 张</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600"></i>
+              </button>
+              <button type="button" onclick="selectCustomDropdownOption('next-batch-limit', '100', '100 张')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="100">
+                <span>100 张</span>
+                <i data-lucide="check" class="w-3.5 h-3.5 text-sky-600 hidden"></i>
+              </button>
+              <div class="h-px bg-slate-100 my-1"></div>
+              <button type="button" onclick="selectCustomDropdownOption('next-batch-limit', 'custom', '自定义...')" class="custom-dropdown-opt px-3 py-2 rounded-xl text-xs font-semibold text-slate-700 hover:bg-sky-50 hover:text-sky-700 flex items-center justify-between transition-colors cursor-pointer" data-val="custom">
+                <span>自定义数量...</span>
+                <i data-lucide="edit-3" class="w-3.5 h-3.5 text-slate-400"></i>
+              </button>
+            </div>
+            <input type="hidden" id="next-batch-limit" value="50">
+          </div>
+          <button 
+            id="btn-bottom-fetch-next"
+            onclick="triggerFetchNextBatch()" 
+            class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-sky-500 to-sky-600 hover:from-sky-600 hover:to-sky-700 text-white font-sans font-bold text-sm tracking-wider transition-all shadow-[0_6px_25px_rgba(2,132,199,0.3)] hover:scale-105 active:scale-95 flex items-center gap-2.5"
+          >
+            <i data-lucide="download-cloud" class="w-5 h-5"></i>
+            <span>抓取下一批</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div id="gallery-empty-state" class="hidden py-24 text-center flex flex-col items-center justify-center">
+        <div class="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-4 text-slate-500">
+          <i data-lucide="image-off" class="w-8 h-8"></i>
+        </div>
+        <h4 class="text-base font-bold text-[#0f172a] font-sans font-bold">暂无符合条件的图片</h4>
+        <p class="text-xs text-slate-500 mt-1">可点击下方按钮继续抓取图片</p>
+      </div>
+
+    </section>
+
+    <!-- ====================================================================
+         VIEW 3: 角色库 (CHARACTERS LIBRARY VIEW)
+         ==================================================================== -->
+    <section id="view-characters" class="spa-view hidden flex flex-col gap-6">
+      <!-- Characters Header Card -->
+      <div class="library-header-card p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-2xl font-sans font-bold font-extrabold text-[#0f172a]">角色库</h2>
+            <span id="char-total-count-badge" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200 text-xs font-semibold">共 <span class="font-mono font-bold">0</span> 位角色</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1 font-medium">仅显示已抓取过图片的角色</p>
+        </div>
+
+        <!-- In-Library Filter & Search -->
+        <div class="flex items-center gap-3">
+          <div class="relative w-full sm:w-64">
+            <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+            <input 
+              type="text" 
+              id="char-search-input" 
+              placeholder="在已收录角色中搜索..." 
+              oninput="filterCharactersByKeyword(this.value)"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-sky-200 text-xs text-[#0f172a] placeholder:text-slate-400 outline-none focus:border-sky-500 transition-colors font-sans shadow-sm"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Category Filter Bar -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-medium scrollbar-none">
+        <button onclick="setGameCategoryFilter('all')" id="game-tab-all" class="game-tab-btn active">
+          <span>全部 (<span id="count-all">0</span>)</span>
+        </button>
+        <button onclick="setGameCategoryFilter('blue_archive')" id="game-tab-blue_archive" class="game-tab-btn">
+          <span class="w-2 h-2 rounded-full bg-sky-400 inline-block"></span>
+          <span>蔚蓝档案 (<span id="count-blue_archive">0</span>)</span>
+        </button>
+        <button onclick="setGameCategoryFilter('wuthering_waves')" id="game-tab-wuthering_waves" class="game-tab-btn">
+          <span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span>
+          <span>鸣潮 (<span id="count-wuthering_waves">0</span>)</span>
+        </button>
+        <button onclick="setGameCategoryFilter('endfield')" id="game-tab-endfield" class="game-tab-btn">
+          <span class="w-2 h-2 rounded-full bg-yellow-400 inline-block"></span>
+          <span>终末地 (<span id="count-endfield">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- Characters Adaptive Masonry Grid -->
+      <div id="characters-grid" class="characters-masonry">
+        <!-- Characters loaded via JS with adaptive height -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 4: 永久收藏夹 (FAVORITES VIEW)
+         ==================================================================== -->
+    <section id="view-favorites" class="spa-view hidden flex flex-col gap-6">
+      <!-- Favorites Header Card -->
+      <div class="favorites-header-card p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="heart" class="w-6 h-6 text-rose-500 fill-rose-500/20"></i>
+            <h2 class="text-2xl font-bold text-slate-900 tracking-tight">收藏夹</h2>
+          </div>
+          <p class="text-xs text-slate-500 mt-1 font-medium flex items-center gap-1.5">
+            <span>已收藏的精选画作</span>
+            <span class="text-slate-300">·</span>
+            <span>共 <strong id="favorites-total-count" class="text-rose-600 font-bold">0</strong> 张</span>
+          </p>
+        </div>
+
+        <!-- Favorites Layout & Export Actions Toolbar -->
+        <div class="flex items-center justify-between sm:justify-end gap-2.5 flex-wrap text-xs font-medium">
+          <button onclick="downloadFavoritesZip()" class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-500 text-sky-700 hover:text-white border border-sky-200 font-bold flex items-center gap-1.5 transition-all shadow-sm" title="打包下载已收藏图片">
+            <i data-lucide="archive" class="w-4 h-4"></i>
+            <span>打包下载 (ZIP)</span>
+          </button>
+
+          <button 
+            id="btn-fav-batch-mode" 
+            onclick="toggleFavBatchMode()" 
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold flex items-center gap-1.5 transition-all shadow-sm" 
+            title="多选批量管理收藏图片"
+          >
+            <i data-lucide="check-square" class="w-4 h-4 text-sky-600"></i>
+            <span id="btn-fav-batch-mode-text">批量管理</span>
+          </button>
+
+          <button 
+            id="btn-clear-favorites" 
+            onclick="openClearFavoritesModal()" 
+            class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white border border-rose-200 font-bold flex items-center gap-1.5 transition-all shadow-sm" 
+            title="一键清空收藏夹中所有图片"
+          >
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+            <span>一键清空</span>
+          </button>
+
+          <div class="flex items-center gap-1 bg-white/90 p-1 rounded-xl border border-sky-200 shadow-sm">
+            <button onclick="setFavLayoutMode('single')" id="btn-fav-layout-single" class="px-3 py-1.5 rounded-lg font-semibold text-sky-700 bg-sky-50 flex items-center gap-1.5">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> 单列大图
+            </button>
+            <button onclick="setFavLayoutMode('masonry')" id="btn-fav-layout-masonry" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-[#0f172a] flex items-center gap-1.5">
+              <i data-lucide="grid" class="w-3.5 h-3.5"></i> 网格
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Favorites Batch Operation Bar (When batch mode is active) -->
+      <div id="favorites-batch-bar" class="hidden p-3 bg-white/90 backdrop-blur-md rounded-2xl border border-sky-200 shadow-sm flex items-center justify-between gap-3 text-xs font-medium flex-wrap">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="toggleSelectAllFavorites(true)" class="px-3 py-1.5 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 font-bold border border-sky-200 transition-all flex items-center gap-1">
+            <i data-lucide="check-check" class="w-3.5 h-3.5"></i> 全选
+          </button>
+          <button onclick="toggleSelectAllFavorites(false)" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+            取消全选
+          </button>
+          <span class="text-slate-300">|</span>
+          <span class="text-slate-600">已选: <strong id="fav-selected-count" class="text-rose-600 font-bold">0</strong> / <span id="fav-total-selectable">0</span> 张</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="deleteSelectedFavorites()" id="btn-fav-delete-selected" class="px-3.5 py-1.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold flex items-center gap-1.5 transition-all shadow-sm opacity-50 pointer-events-none">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 一键删除已选
+          </button>
+        </div>
+      </div>
+
+      <div id="favorites-feed-container" class="single-feed-container">
+        <!-- Favorites rendered via JS -->
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         VIEW 5: 设置与授权 (SETTINGS VIEW)
+         ==================================================================== -->
+    <section id="view-settings" class="spa-view hidden flex flex-col gap-6 max-w-3xl mx-auto w-full">
+      <div class="settings-card flex flex-col gap-2">
+        <h2 class="text-2xl font-sans font-bold font-extrabold text-[#0f172a] flex items-center gap-2.5">
+          <i data-lucide="settings" class="w-6 h-6 text-sky-600"></i>
+          <span>设置</span>
+        </h2>
+      </div>
+
+      <!-- Settings Cards -->
+      <div class="flex flex-col gap-5">
+
+        <!-- Wallpaper Selection & Controls Card (Hidden on mobile) -->
+        <div id="wallpaper-settings-card" class="settings-card hidden md:flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-sky-100 flex items-center justify-center text-sky-600">
+                <i data-lucide="film" class="w-4 h-4"></i>
+              </div>
+              <h4 class="text-sm font-bold text-[#0f172a]">背景壁纸偏好</h4>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="wallpaper-play-toggle" onclick="toggleWallpaperPlayback()" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:text-sky-600 font-bold flex items-center gap-1.5 transition-colors shadow-sm">
+                <i id="wallpaper-play-icon" data-lucide="pause" class="w-3.5 h-3.5"></i>
+                <span id="wallpaper-play-text">暂停播放</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Wallpaper Grid Options -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <!-- Option 1: Shaou Cake -->
+            <div onclick="setWallpaper('cake')" id="wp-option-cake" class="wallpaper-select-card cursor-pointer rounded-2xl p-3 border-2 transition-all flex flex-col justify-between gap-2.5 bg-white/90 hover:shadow-md relative overflow-hidden">
+              <div class="wallpaper-thumb-box relative w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                <img src="static/wallpapers/shaou_cake_preview.jpg" alt="少偶 吃蛋糕" class="w-full h-full object-cover">
+                <div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-md text-[10px] font-bold text-white flex items-center gap-1 z-10">
+                  <i data-lucide="video" class="w-3 h-3 text-amber-400"></i> 4K 动态
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-auto pt-1">
+                <div class="min-w-0 pr-2">
+                  <div class="text-xs font-bold text-[#0f172a] truncate">少偶 · 吃蛋糕</div>
+                  <div class="text-[10px] text-slate-500 font-medium truncate">甜点时光 · 4K治愈原画</div>
+                </div>
+                <div class="wp-radio-indicator w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0">
+                  <div class="w-2 h-2 rounded-full bg-sky-500 hidden"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option 2: Chushan Phrolova -->
+            <div onclick="setWallpaper('chushan')" id="wp-option-chushan" class="wallpaper-select-card cursor-pointer rounded-2xl p-3 border-2 transition-all flex flex-col justify-between gap-2.5 bg-white/90 hover:shadow-md relative overflow-hidden">
+              <div class="wallpaper-thumb-box relative w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                <img src="static/wallpapers/chushan_phrolova_preview.jpg" alt="弗洛洛 出山" class="w-full h-full object-cover">
+                <div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-md text-[10px] font-bold text-white flex items-center gap-1 z-10">
+                  <i data-lucide="video" class="w-3 h-3 text-rose-400"></i> 动态 MP4
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-auto pt-1">
+                <div class="min-w-0 pr-2">
+                  <div class="text-xs font-bold text-[#0f172a] truncate">弗洛洛 · 出山</div>
+                  <div class="text-[10px] text-slate-500 font-medium truncate">出山古风 · 忧郁动态光影</div>
+                </div>
+                <div class="wp-radio-indicator w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0">
+                  <div class="w-2 h-2 rounded-full bg-sky-500 hidden"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option 3: Arona Live2D -->
+            <div onclick="setWallpaper('arona')" id="wp-option-arona" class="wallpaper-select-card cursor-pointer rounded-2xl p-3 border-2 transition-all flex flex-col justify-between gap-2.5 bg-white/90 hover:shadow-md relative overflow-hidden">
+              <div class="wallpaper-thumb-box relative w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                <img src="static/wallpapers/arona_preview.jpg" alt="蔚蓝档案 阿罗娜" class="w-full h-full object-cover">
+                <div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-md text-[10px] font-bold text-white flex items-center gap-1 z-10">
+                  <i data-lucide="video" class="w-3 h-3 text-cyan-400"></i> 4K Live2D
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-auto pt-1">
+                <div class="min-w-0 pr-2">
+                  <div class="text-xs font-bold text-[#0f172a] truncate">蔚蓝档案 · 阿罗娜</div>
+                  <div class="text-[10px] text-slate-500 font-medium truncate">灵动清澈 · 治愈呼吸</div>
+                </div>
+                <div class="wp-radio-indicator w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0">
+                  <div class="w-2 h-2 rounded-full bg-sky-500 hidden"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option 4: Miku Static -->
+            <div onclick="setWallpaper('miku')" id="wp-option-miku" class="wallpaper-select-card cursor-pointer rounded-2xl p-3 border-2 transition-all flex flex-col justify-between gap-2.5 bg-white/90 hover:shadow-md relative overflow-hidden active">
+              <div class="wallpaper-thumb-box relative w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                <img src="static/images/bg-miku.jpg" alt="初音未来" class="w-full h-full object-cover">
+                <div class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/60 backdrop-blur-md text-[10px] font-bold text-white flex items-center gap-1 z-10">
+                  <i data-lucide="image" class="w-3 h-3 text-pink-400"></i> 经典静态
+                </div>
+              </div>
+              <div class="flex items-center justify-between mt-auto pt-1">
+                <div class="min-w-0 pr-2">
+                  <div class="text-xs font-bold text-[#0f172a] truncate">初音未来 · 经典原版</div>
+                  <div class="text-[10px] text-slate-500 font-medium truncate">经典原版 · 轻量省电</div>
+                </div>
+                <div class="wp-radio-indicator w-4 h-4 rounded-full border-2 border-slate-300 flex items-center justify-center shrink-0">
+                  <div class="w-2 h-2 rounded-full bg-sky-500 hidden"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- User Profile & Security Settings Card -->
+        <div id="settings-profile-card" class="settings-card flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-sky-100 flex items-center justify-center text-sky-600">
+                <i data-lucide="user-check" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-[#0f172a]">个人资料与账户安全</h4>
+              </div>
+            </div>
+            <span id="settings-user-role-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-100 text-sky-700 border border-sky-200">
+              当前用户
+            </span>
+          </div>
+
+          <!-- Profile info row -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+            <!-- Change Nickname Form -->
+            <div class="p-3.5 rounded-2xl bg-white/70 border border-slate-200/80 flex flex-col gap-2.5 overflow-hidden">
+              <div class="flex items-center justify-between gap-2">
+                <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5 shrink-0">
+                  <i data-lucide="smile" class="w-3.5 h-3.5 text-sky-500"></i>
+                  <span>修改显示昵称</span>
+                </label>
+                <span id="settings-current-username" class="text-[11px] text-slate-400 font-mono truncate">账号: -</span>
+              </div>
+              <div class="flex items-center gap-2 min-w-0 w-full">
+                <input 
+                  type="text" 
+                  id="setting-nickname-input" 
+                  placeholder="输入新昵称..." 
+                  maxlength="30"
+                  class="settings-input flex-1 min-w-0 w-full text-xs py-2"
+                />
+                <button 
+                  onclick="updateUserNickname()" 
+                  type="button" 
+                  class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs shadow-sm active:scale-95 transition-all flex items-center justify-center gap-1 shrink-0 whitespace-nowrap"
+                >
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                  <span>更新</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Change Password Form -->
+            <div class="p-3.5 rounded-2xl bg-white/70 border border-slate-200/80 flex flex-col gap-2.5">
+              <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <i data-lucide="lock" class="w-3.5 h-3.5 text-amber-500"></i>
+                <span>修改登录密码</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input 
+                  type="password" 
+                  id="setting-old-password-input" 
+                  placeholder="输入当前原密码..." 
+                  class="settings-input text-xs py-2"
+                />
+                <input 
+                  type="password" 
+                  id="setting-new-password-input" 
+                  placeholder="设置新密码(≥6位)..." 
+                  class="settings-input text-xs py-2"
+                />
+              </div>
+              <div class="flex justify-end">
+                <button 
+                  onclick="updateUserPassword()" 
+                  type="button" 
+                  class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs shadow-sm active:scale-95 transition-all flex items-center gap-1.5"
+                >
+                  <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                  <span>确认改密</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Storage Usage & Quick Maintenance Card -->
+        <div class="settings-card flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600">
+                <i data-lucide="hard-drive" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-[#0f172a]">存储空间与维护</h4>
+              </div>
+            </div>
+            <button onclick="refreshStorageStats()" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors" title="刷新存储容量">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Storage progress bar -->
+          <div class="p-4 rounded-2xl bg-white/70 border border-slate-200/80 flex flex-col gap-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-700 flex items-center gap-1.5">
+                <i data-lucide="pie-chart" class="w-3.5 h-3.5 text-sky-500"></i>
+                <span>系统磁盘占用</span>
+              </span>
+              <span id="storage-disk-text" class="font-mono font-bold text-slate-700">正在获取...</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-100 overflow-hidden relative">
+              <div id="storage-disk-bar" class="h-full rounded-full bg-gradient-to-r from-sky-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+            </div>
+
+            <!-- Stats grid breakdown -->
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-100 flex flex-col">
+                <span class="text-[10px] text-emerald-700 font-bold flex items-center gap-1">
+                  <i data-lucide="heart" class="w-3 h-3 text-rose-500"></i>
+                  <span>已收藏</span>
+                </span>
+                <span id="storage-fav-size" class="text-xs font-mono font-bold text-slate-800 mt-1">-- MB</span>
+                <span id="storage-fav-count" class="text-[10px] text-slate-500">-- 张</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-sky-50/70 border border-sky-100 flex flex-col">
+                <span class="text-[10px] text-sky-700 font-bold flex items-center gap-1">
+                  <i data-lucide="inbox" class="w-3 h-3 text-sky-500"></i>
+                  <span>待选图</span>
+                </span>
+                <span id="storage-temp-size" class="text-xs font-mono font-bold text-slate-800 mt-1">-- MB</span>
+                <span id="storage-cand-count" class="text-[10px] text-slate-500">-- 张</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/60 flex flex-col">
+                <span class="text-[10px] text-slate-600 font-bold flex items-center gap-1">
+                  <i data-lucide="image" class="w-3 h-3 text-slate-500"></i>
+                  <span>缩略缓存</span>
+                </span>
+                <span id="storage-cache-size" class="text-xs font-mono font-bold text-slate-800 mt-1">-- MB</span>
+                <span class="text-[10px] text-slate-400">极速预览</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+            <button 
+              onclick="exportAllFavoritesZip()" 
+              type="button" 
+              class="p-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-800 border border-emerald-300 font-bold text-xs flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all cursor-pointer"
+            >
+              <i data-lucide="download-cloud" class="w-4 h-4 text-emerald-600"></i>
+              <span>导出全部收藏 (.zip)</span>
+            </button>
+            <button 
+              onclick="promptCleanAllTempCandidates()" 
+              type="button" 
+              class="p-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-800 border border-rose-300 font-bold text-xs flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all cursor-pointer"
+            >
+              <i data-lucide="trash-2" class="w-4 h-4 text-rose-600"></i>
+              <span>清理待选临时缓存</span>
+            </button>
+          </div>
+          <p class="text-[11px] text-slate-400 font-medium">
+            清理仅移除未收藏的临时图与缓存，已收藏原图永久保留。
+          </p>
+        </div>
+
+        <!-- Data Sources & Deduplication Engine Settings Card -->
+        <div class="settings-card flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-violet-100 flex items-center justify-center text-violet-600">
+                <i data-lucide="sliders" class="w-4 h-4"></i>
+              </div>
+              <h4 class="text-sm font-bold text-[#0f172a]">数据源与抓取偏好</h4>
+            </div>
+          </div>
+
+          <!-- Multi-source Toggles Grid -->
+          <div class="p-3.5 rounded-2xl bg-white/70 border border-slate-200/80 flex flex-col gap-3">
+            <div class="text-xs font-bold text-slate-700 flex items-center gap-1.5 mb-0.5">
+              <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-500"></i>
+              <span>可用图源</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <!-- Safebooru -->
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 cursor-pointer transition-colors">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span class="text-xs font-bold text-slate-800">Safebooru</span>
+                </div>
+                <input type="checkbox" id="setting-source-safebooru" class="accent-sky-600 w-4 h-4 rounded cursor-pointer" checked>
+              </label>
+
+              <!-- Danbooru -->
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 cursor-pointer transition-colors">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                  <span class="text-xs font-bold text-slate-800">Danbooru</span>
+                </div>
+                <input type="checkbox" id="setting-source-danbooru" class="accent-sky-600 w-4 h-4 rounded cursor-pointer" checked>
+              </label>
+
+              <!-- Yande.re -->
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 cursor-pointer transition-colors">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+                  <span class="text-xs font-bold text-slate-800">Yande.re</span>
+                </div>
+                <input type="checkbox" id="setting-source-yande" class="accent-sky-600 w-4 h-4 rounded cursor-pointer" checked>
+              </label>
+
+              <!-- Zerochan -->
+              <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 cursor-pointer transition-colors">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                  <span class="text-xs font-bold text-slate-800">Zerochan</span>
+                </div>
+                <input type="checkbox" id="setting-source-zerochan" class="accent-sky-600 w-4 h-4 rounded cursor-pointer" checked>
+              </label>
+            </div>
+          </div>
+
+          <!-- Deduplication & Batch Limits Controls -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- pHash Sensitivity Segmented Selector -->
+            <div class="p-3.5 rounded-2xl bg-white/70 border border-slate-200/80 flex flex-col gap-2.5">
+              <label class="text-xs font-bold text-slate-800 flex items-center justify-between">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="fingerprint" class="w-3.5 h-3.5 text-violet-500"></i>
+                  <span>去重灵敏度 (pHash)</span>
+                </span>
+                <span id="phash-selected-badge" class="text-[10px] font-bold text-violet-700 bg-violet-100/80 px-2 py-0.5 rounded-full border border-violet-200">标准 (≤5)</span>
+              </label>
+
+              <!-- Segmented Selection Buttons -->
+              <div class="grid grid-cols-3 gap-2" id="phash-threshold-selector">
+                <button 
+                  type="button" 
+                  onclick="setPhashThresholdOption('4')" 
+                  id="phash-btn-4"
+                  class="phash-opt-btn py-2 px-1 rounded-xl border border-slate-200 bg-white/90 hover:bg-slate-50 transition-all flex flex-col items-center justify-center cursor-pointer text-center"
+                >
+                  <span class="phash-title text-xs font-bold text-slate-700">严格</span>
+                  <span class="phash-sub text-[10px] text-slate-400 font-mono">≤ 4</span>
+                </button>
+                <button 
+                  type="button" 
+                  onclick="setPhashThresholdOption('5')" 
+                  id="phash-btn-5"
+                  class="phash-opt-btn py-2 px-1 rounded-xl border-2 border-violet-500 bg-violet-50 text-violet-900 shadow-xs transition-all flex flex-col items-center justify-center cursor-pointer text-center"
+                >
+                  <span class="phash-title text-xs font-bold text-violet-800 flex items-center gap-1">
+                    <span>标准</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-violet-500"></span>
+                  </span>
+                  <span class="phash-sub text-[10px] text-violet-600 font-mono font-semibold">≤ 5</span>
+                </button>
+                <button 
+                  type="button" 
+                  onclick="setPhashThresholdOption('6')" 
+                  id="phash-btn-6"
+                  class="phash-opt-btn py-2 px-1 rounded-xl border border-slate-200 bg-white/90 hover:bg-slate-50 transition-all flex flex-col items-center justify-center cursor-pointer text-center"
+                >
+                  <span class="phash-title text-xs font-bold text-slate-700">宽松</span>
+                  <span class="phash-sub text-[10px] text-slate-400 font-mono">≤ 6</span>
+                </button>
+              </div>
+              <input type="hidden" id="setting-phash-threshold" value="5">
+            </div>
+
+            <!-- Batch size default Segmented Selector -->
+            <div class="p-3.5 rounded-2xl bg-white/70 border border-slate-200/80 flex flex-col gap-2.5">
+              <label class="text-xs font-bold text-slate-800 flex items-center justify-between">
+                <span class="flex items-center gap-1.5">
+                  <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-500"></i>
+                  <span>单批抓取数量</span>
+                </span>
+                <span id="crawl-selected-badge" class="text-[10px] font-bold text-sky-700 bg-sky-100/80 px-2 py-0.5 rounded-full border border-sky-200">100 张</span>
+              </label>
+
+              <!-- Segmented Selection Buttons -->
+              <div class="grid grid-cols-3 gap-2" id="crawl-limit-selector">
+                <button 
+                  type="button" 
+                  onclick="setCrawlLimitOption('30')" 
+                  id="limit-btn-30"
+                  class="crawl-limit-opt-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white/90 hover:bg-slate-50 transition-all flex items-center justify-center cursor-pointer text-center"
+                >
+                  <span class="limit-title text-xs font-bold text-slate-700">30 张</span>
+                </button>
+                <button 
+                  type="button" 
+                  onclick="setCrawlLimitOption('50')" 
+                  id="limit-btn-50"
+                  class="crawl-limit-opt-btn py-2.5 px-1 rounded-xl border border-slate-200 bg-white/90 hover:bg-slate-50 transition-all flex items-center justify-center cursor-pointer text-center"
+                >
+                  <span class="limit-title text-xs font-bold text-slate-700">50 张</span>
+                </button>
+                <button 
+                  type="button" 
+                  onclick="setCrawlLimitOption('100')" 
+                  id="limit-btn-100"
+                  class="crawl-limit-opt-btn py-2.5 px-1 rounded-xl border-2 border-sky-500 bg-sky-50 text-sky-900 shadow-xs transition-all flex items-center justify-center cursor-pointer text-center"
+                >
+                  <span class="limit-title text-xs font-bold text-sky-800 flex items-center gap-1">
+                    <span>100 张</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                  </span>
+                </button>
+              </div>
+              <input type="hidden" id="setting-crawl-limit" value="100">
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Invite Codes Management Card -->
+        <div id="settings-admin-invites-card" class="settings-card flex flex-col gap-4 hidden">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-pink-100 flex items-center justify-center text-pink-600">
+                <i data-lucide="ticket" class="w-4 h-4"></i>
+              </div>
+              <h4 class="text-sm font-bold text-[#0f172a]">注册邀请码管理</h4>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="createAdminInvites()" type="button" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 hover:from-sky-600 hover:to-cyan-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition-all">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>生成新邀请码</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-invites-list" class="flex flex-col gap-2 max-h-60 overflow-y-auto pr-1">
+            <!-- Dynamically populated by loadAdminInvites() -->
+          </div>
+        </div>
+
+        <!-- Admin User Management & R-18 Permission Distribution Card -->
+        <div id="settings-admin-users-card" class="settings-card flex flex-col gap-4 hidden">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-purple-100 flex items-center justify-center text-purple-600">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-[#0f172a]">已注册用户与权限分配</h4>
+                <p class="text-[11px] text-slate-400 font-medium">查看已注册账户，为特定用户分发或收回 R-18 原画抓取权限</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+       <button onclick="loadAdminUsers()" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition-all cursor-pointer whitespace-nowrap" title="刷新用户列表">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 shrink-0"></i>
+                <span class="whitespace-nowrap">刷新列表</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-users-list" class="flex flex-col gap-2 max-h-72 overflow-y-auto pr-1">
+            <!-- Dynamically populated by loadAdminUsers() -->
+          </div>
+        </div>
+
+
+        <button onclick="saveSettings()" class="py-3.5 rounded-xl bg-gradient-to-r from-sky-500 via-sky-600 to-sky-500 hover:opacity-95 text-white font-sans font-bold text-sm tracking-wider transition-all shadow-[0_4px_18px_rgba(2,132,199,0.35)] active:scale-95">
+          保存设置
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+  </div>
+
+  <!-- ====================================================================
+       CLEANUP CONFIRMATION MODAL (严格保护收藏目录的清理确认弹窗)
+       ==================================================================== -->
+  <div id="cleanup-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200 p-6 flex flex-col gap-4 shadow-2xl animate-in zoom-in-95 duration-150">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-rose-600">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-[#0f172a] font-sans font-bold">确认清理待选图片？</h3>
+          <p class="text-xs text-slate-500">将清空角色【<span id="modal-char-name" class="font-bold text-rose-700">--</span>】未收藏的待选图片与缓存。<span id="modal-char-name-2" class="hidden"></span></p>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2">
+        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+        <span>已收藏的图片不会被删除。</span>
+      </div>
+
+      <div class="flex items-center justify-end gap-3 mt-2">
+        <button onclick="closeCleanupModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs text-slate-700 transition-all font-medium font-semibold">
+          取消
+        </button>
+        <button onclick="confirmCleanup()" id="btn-confirm-cleanup" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs transition-all shadow-md shadow-rose-500/25">
+          确认清理
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear Favorites Modal (一键清空收藏夹确认弹窗) -->
+  
+  <!-- AURORA Frosted-Glass Login / Register Modal -->
+  <div id="auth-modal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-md hidden items-center justify-center p-4 transition-all duration-200">
+    <div class="relative w-full max-w-md rounded-3xl bg-white/95 backdrop-blur-2xl border border-sky-300/40 p-6 sm:p-7 flex flex-col gap-5 shadow-2xl shadow-sky-900/20 animate-in zoom-in-95 duration-150 text-[#0f172a] overflow-hidden">
+      
+      <!-- Ambient Anime Glow Accent -->
+      <div class="absolute -top-16 -right-16 w-36 h-36 bg-sky-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-16 -left-16 w-36 h-36 bg-pink-400/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between relative z-10">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-400 via-cyan-500 to-sky-600 flex items-center justify-center text-white shadow-md shadow-sky-500/30">
+            <i data-lucide="sparkles" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 id="auth-modal-title" class="text-lg font-extrabold tracking-wide text-[#0f172a] font-sans">登录 AURORA 空间</h3>
+            <p id="auth-modal-subtitle" class="text-xs text-slate-500">探索无限美图，管理您的专属画廊</p>
+          </div>
+        </div>
+        <button onclick="closeAuthModal()" type="button" class="w-8 h-8 rounded-xl bg-slate-100/80 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors" aria-label="关闭">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Mode Switch Tabs -->
+      <div class="flex rounded-xl bg-slate-100/90 p-1 border border-slate-200/80 relative z-10">
+        <button id="auth-tab-login" type="button" onclick="switchAuthTab('login')" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-all text-sky-600 bg-white shadow-sm flex items-center justify-center gap-1.5">
+          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+          <span>账号登录</span>
+        </button>
+        <button id="auth-tab-register" type="button" onclick="switchAuthTab('register')" class="flex-1 py-1.5 rounded-lg text-xs font-bold transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5">
+          <i data-lucide="ticket" class="w-3.5 h-3.5"></i>
+          <span>注册新用户</span>
+        </button>
+      </div>
+
+      <!-- Alert / Feedback Banner -->
+      <div id="auth-modal-alert" class="hidden p-3 rounded-xl text-xs flex items-center gap-2 border"></div>
+
+      <!-- Login Form -->
+      <form id="auth-login-form" onsubmit="handleAuthLogin(event)" class="flex flex-col gap-3.5 relative z-10">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="user" class="w-3.5 h-3.5 text-sky-600"></i>
+            <span>用户名</span>
+          </label>
+          <input id="login-username" type="text" required placeholder="" autocomplete="username"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-xs text-[#0f172a] placeholder:text-slate-400 outline-none transition-all">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-xs font-bold text-slate-700 flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-sky-600"></i>
+              <span>登录密码</span>
+            </span>
+            <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="text-[11px] text-sky-600 hover:text-sky-700 font-medium">显示密码</button>
+          </label>
+          <input id="login-password" type="password" required placeholder="" autocomplete="current-password"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-white/80 border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-xs text-[#0f172a] placeholder:text-slate-400 outline-none transition-all">
+        </div>
+
+        <button type="submit" id="btn-submit-login" class="mt-2 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-sky-500 via-cyan-500 to-sky-600 hover:from-sky-600 hover:to-cyan-700 text-white font-bold text-xs shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>登 录</span>
+        </button>
+
+        <div class="text-center mt-1">
+          <span class="text-xs text-slate-500">还没有账号？</span>
+          <button type="button" onclick="switchAuthTab('register')" class="text-xs font-bold text-sky-600 hover:text-sky-700 ml-1">立即注册新账号</button>
+        </div>
+      </form>
+
+      <!-- Register Form -->
+      <form id="auth-register-form" onsubmit="handleAuthRegister(event)" class="hidden flex flex-col gap-3 relative z-10">
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+            <i data-lucide="ticket" class="w-3.5 h-3.5 text-pink-500"></i>
+            <span>通行邀请码</span>
+            <span class="text-[10px] text-pink-500 font-bold">*必填</span>
+          </label>
+          <input id="reg-invite-code" type="text" required placeholder=""
+                 class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-pink-200 focus:border-pink-500 focus:ring-2 focus:ring-pink-500/20 text-xs text-[#0f172a] placeholder:text-slate-400 outline-none uppercase font-mono tracking-wider transition-all">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="user" class="w-3.5 h-3.5 text-sky-600"></i>
+              <span>用户名</span>
+            </label>
+            <input id="reg-username" type="text" required placeholder="" autocomplete="username"
+                   class="w-full px-3 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-xs text-[#0f172a] placeholder:text-slate-400 outline-none transition-all">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="smile" class="w-3.5 h-3.5 text-emerald-600"></i>
+              <span>用户昵称</span>
+            </label>
+            <input id="reg-nickname" type="text" placeholder=""
+                   class="w-full px-3 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-xs text-[#0f172a] placeholder:text-slate-400 outline-none transition-all">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-xs font-bold text-slate-700 flex items-center justify-between">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-sky-600"></i>
+              <span>设置密码</span>
+              <span class="text-[10px] text-slate-400 font-normal">(至少 6 位)</span>
+            </span>
+            <button type="button" onclick="togglePasswordVisibility('reg-password', this)" class="text-[11px] text-sky-600 hover:text-sky-700 font-medium">显示密码</button>
+          </label>
+          <input id="reg-password" type="password" required minlength="6" placeholder="" autocomplete="new-password"
+                 class="w-full px-3.5 py-2 rounded-xl bg-white/80 border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-xs text-[#0f172a] placeholder:text-slate-400 outline-none transition-all">
+        </div>
+
+        <button type="submit" id="btn-submit-reg" class="mt-2 w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-pink-500 via-rose-500 to-pink-600 hover:from-pink-600 hover:to-rose-700 text-white font-bold text-xs shadow-lg shadow-pink-500/25 flex items-center justify-center gap-2 active:scale-[0.98] transition-all">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>立即注册新账号</span>
+        </button>
+
+        <div class="text-center mt-1">
+          <span class="text-xs text-slate-500">已有账号？</span>
+          <button type="button" onclick="switchAuthTab('login')" class="text-xs font-bold text-sky-600 hover:text-sky-700 ml-1">立即登录</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <div id="clear-favorites-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="max-w-md w-full rounded-2xl bg-white/95 backdrop-blur-xl border border-slate-200 p-6 flex flex-col gap-4 shadow-2xl animate-in zoom-in-95 duration-150">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-rose-600">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-[#0f172a] font-sans">确认清空收藏夹？</h3>
+          <p class="text-xs text-slate-500">将彻底清空所有已收藏的原图</p>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 text-xs text-slate-700 flex flex-col gap-2">
+        <p class="text-rose-700 font-bold flex items-center gap-1.5">
+          <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-500"></i>
+          <span>即将删除全部已收藏原图（共 <strong id="clear-modal-fav-count" class="text-rose-600 font-bold">0</strong> 张），操作不可撤销！</span>
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 mt-2">
+        <button onclick="downloadFavoritesZip()" class="text-xs text-sky-600 hover:text-sky-700 hover:underline flex items-center gap-1 font-medium">
+          <i data-lucide="archive" class="w-3.5 h-3.5"></i> 先打包下载备份
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="closeClearFavoritesModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs text-slate-700 transition-all font-medium font-semibold">
+            取消
+          </button>
+          <button onclick="executeClearAllFavorites()" id="btn-modal-confirm-clear" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-semibold text-xs transition-all shadow-md shadow-rose-500/25 flex items-center gap-1.5">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>确认清空</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       FULLSCREEN HIGH-RES LIGHTBOX VIEWER (全屏高清大图查看器)
+       ==================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl hidden flex-col justify-between p-4 sm:p-6 select-none" onclick="if(event.target === this || event.target.id === 'lb-main-stage') closeLightbox()">
+    
+    <!-- Top Header Bar -->
+    <div class="flex items-center justify-between z-10">
+      <div class="flex items-center gap-3">
+        <span id="lb-index-badge" class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 border border-sky-500/40 text-xs font-mono font-bold">#001</span>
+        <div>
+          <h4 id="lb-title" class="text-sm font-bold text-white truncate max-w-xs sm:max-w-md font-sans font-bold">Title</h4>
+          <p id="lb-author" class="text-[11px] text-slate-400 font-mono">Artist</p>
+        </div>
+      </div>
+
+      <!-- Top Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="lb-btn-save" onclick="lbToggleFavorite()" class="min-w-[38px] h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-medium flex items-center justify-center gap-1.5 shadow-md transition-all">
+          <i data-lucide="heart" class="w-4 h-4 fill-white"></i> <span id="lb-save-text" class="hidden sm:inline">保存 (S)</span>
+        </button>
+        <a id="lb-btn-download" href="#" class="min-w-[38px] h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-medium flex items-center justify-center gap-1.5 border border-white/15 transition-all" title="下载原图">
+          <i data-lucide="download" class="w-4 h-4"></i> <span class="hidden sm:inline">下载原图</span>
+        </a>
+        <button onclick="lbDeleteCurrent()" class="w-[38px] h-[38px] p-2 rounded-xl bg-white/10 hover:bg-red-500/20 hover:text-red-400 text-slate-300 flex items-center justify-center transition-all" title="删除 (Delete)">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+        </button>
+        <a id="lb-source-link" href="#" target="_blank" class="w-[38px] h-[38px] p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center transition-all" title="查看原始来源 (Pixiv等)">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+        <button onclick="closeLightbox()" class="w-[38px] h-[38px] p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center transition-all ml-1" title="关闭 (Esc)">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Image Display -->
+    <div id="lb-main-stage" class="relative flex-1 flex items-center justify-center my-4 overflow-hidden cursor-pointer" onclick="if(event.target === this) closeLightbox()">
+      <button onclick="lbPrev()" class="absolute left-2 sm:left-6 p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white transition-all backdrop-blur-md z-10" title="上一张 (←)">
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+
+      <img id="lb-img" src="" alt="" class="max-h-[82vh] max-w-[92vw] object-contain rounded-xl shadow-2xl transition-all duration-150">
+
+      <button onclick="lbNext()" class="absolute right-2 sm:right-6 p-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white transition-all backdrop-blur-md z-10" title="下一张 (→)">
+        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Lightbox Bottom Info Bar -->
+    <div class="flex items-center justify-between text-xs text-slate-400 font-mono z-10">
+      <div class="flex items-center gap-3">
+        <span id="lb-res">1920 x 1080</span>
+        <span id="lb-size">2.4 MB</span>
+        <span id="lb-source-badge" class="px-2 py-0.5 rounded bg-sky-100 text-sky-700 border border-sky-200 font-sans">Pixiv</span>
+      </div>
+      <div class="hidden sm:flex items-center gap-4 text-[11px] text-slate-500 font-sans">
+        <span>快捷键：← 上一张 · → 下一张 · S 收藏 · Delete 删除 · Esc 关闭</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating Batch Action Bar (Appears only when 1+ images are checked) -->
+  <div id="floating-batch-bar" class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-40 bg-white/95 backdrop-blur-2xl border border-sky-300 px-3 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-2xl hidden items-center gap-2 sm:gap-3 text-xs font-medium text-[#0f172a] animate-in fade-in slide-in-from-bottom-5 duration-200">
+    <span id="floating-selected-count" class="font-bold text-sky-700 whitespace-nowrap text-[11px] sm:text-xs">已选 <span class="font-mono">0</span> 张</span>
+    <div class="h-3.5 w-px bg-slate-200"></div>
+    <button onclick="batchSaveSelected()" class="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white font-bold flex items-center gap-1 transition-all shadow-md whitespace-nowrap text-[11px] sm:text-xs">
+      <i data-lucide="heart" class="w-3.5 h-3.5 fill-white"></i> 批量收藏
+    </button>
+    <button onclick="batchDeleteSelected()" class="px-2.5 sm:px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-semibold flex items-center gap-1 transition-all whitespace-nowrap text-[11px] sm:text-xs">
+      <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> 批量删除
+    </button>
+    <button onclick="selectAllImages(false)" class="p-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 transition-all ml-0.5" title="取消选择">
+      <i data-lucide="x" class="w-3.5 h-3.5"></i>
+    </button>
+  </div>
+
+
+
+  <!-- ====================================================================
+       FLOATING ACTION DOCK / FAB (悬浮窗与折叠悬浮球系统)
+       ==================================================================== -->
+  <div id="gallery-floating-cluster" class="hidden">
+    
+    <!-- Backdrop for clicking outside to close floating window -->
+    <div id="fab-backdrop" class="hidden" onclick="toggleFabMenu(false)"></div>
+
+    <!-- 1. Floating Expanded Window / Menu Panel (悬浮功能面板) -->
+    <div id="fab-menu-panel" class="hidden">
+      
+      <!-- Panel Header -->
+      <div class="fab-panel-header">
+        <span class="flex items-center gap-1 font-bold text-sky-700">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-500"></i> 画廊快捷菜单
+        </span>
+        <button type="button" onclick="toggleFabMenu(false)" class="p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all cursor-pointer" title="收起">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+
+      <!-- Action 1: 抓取下批 (Hero Action) -->
+      <button 
+        type="button"
+        id="fab-fetch-next-btn"
+        onclick="executeFabAction(triggerFetchNextBatch)" 
+        class="fab-action-btn fab-hero-btn group"
+        title="抓取下一批图片"
+      >
+        <div class="flex items-center gap-1.5 font-sans font-bold text-xs text-white">
+          <i data-lucide="plus-circle" class="w-4 h-4 text-sky-100 group-hover:rotate-90 transition-transform"></i>
+          <span>抓取下批</span>
+        </div>
+        <div class="flex items-center gap-1 font-mono text-[10px]">
+          <span id="fab-rating-badge" class="px-2 py-0.5 rounded-md bg-white/20 text-white font-bold backdrop-blur-sm">
+            全年龄
+          </span>
+          <span id="fab-count-badge" class="px-2 py-0.5 rounded-md bg-white/30 text-white font-bold backdrop-blur-sm">
+            20张
+          </span>
+        </div>
+      </button>
+
+      <!-- Action 2: 配置 -->
+      <button 
+        type="button"
+        onclick="executeFabAction(openBatchConfigModal)" 
+        class="fab-action-btn fab-config-btn"
+        title="配置抓取参数"
+      >
+        <span class="flex items-center gap-2">
+          <i data-lucide="settings" class="w-3.5 h-3.5 text-sky-600"></i>
+          <span>抓取参数配置</span>
+        </span>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-sky-400"></i>
+      </button>
+
+      <!-- Action 3: 直达最新批 -->
+      <button 
+        type="button"
+        onclick="executeFabAction(scrollToLatestBatch)" 
+        class="fab-action-btn fab-latest-btn"
+        title="滚动到最新抓取的批次"
+      >
+        <span class="flex items-center gap-2">
+          <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-500 fill-amber-500/20"></i>
+          <span>直达最新批次</span>
+        </span>
+        <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-amber-400"></i>
+      </button>
+
+      <!-- Action 4: 回到顶部 -->
+      <button 
+        type="button"
+        onclick="executeFabAction(scrollToPageTop)" 
+        class="fab-action-btn fab-top-btn"
+        title="快速返回画廊顶部"
+      >
+        <span class="flex items-center gap-2">
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span>回到画廊顶部</span>
+        </span>
+        <i data-lucide="chevrons-up" class="w-3.5 h-3.5 text-slate-400"></i>
+      </button>
+
+    </div>
+
+    <!-- 2. Main Trigger Floating Ball (悬浮球主触发器) -->
+    <button 
+      type="button"
+      id="fab-main-trigger-btn"
+      onclick="toggleFabMenu()" 
+      title="画廊快捷悬浮球"
+      aria-label="画廊快捷工具"
+    >
+      <!-- Normal Icon (Sparkles) -->
+      <div id="fab-trigger-icon-open" class="flex items-center justify-center transition-transform duration-300">
+        <i data-lucide="sparkles" class="w-5 h-5 text-sky-600"></i>
+      </div>
+      <!-- Close Icon (X) -->
+      <div id="fab-trigger-icon-close" class="hidden items-center justify-center transition-transform duration-300">
+        <i data-lucide="x" class="w-5 h-5 text-slate-600"></i>
+      </div>
+      <!-- Live pulse indicator dot -->
+      <span class="absolute -top-0.5 -right-0.5 flex h-3 w-3">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-3 w-3 bg-sky-500 border-2 border-white"></span>
+      </span>
+    </button>
+
+  </div>
+
+  <!-- ====================================================================
+       MODAL: 下批抓取参数配置 (BATCH PARAMETER CONFIG MODAL)
+       ==================================================================== -->
+  <div id="modal-batch-config" class="batch-modal-backdrop hidden opacity-0" onclick="if(event.target === this) closeBatchConfigModal()">
+    <div class="batch-modal-card scale-95" id="modal-batch-config-card">
+      
+      <!-- Modal Header -->
+      <div class="batch-modal-header">
+        <div class="flex items-center gap-2 font-sans font-bold font-bold text-base text-[#0f172a]">
+          <i data-lucide="settings" class="w-4 h-4 text-sky-600"></i>
+          <span>抓取参数</span>
+        </div>
+        <button onclick="closeBatchConfigModal()" class="p-1 rounded-lg text-slate-500 hover:text-[#0f172a] hover:bg-slate-100 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Section 1: 单批数量 (Batch Quantity) -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs text-slate-700 font-medium">单批数量</label>
+          <span class="text-[11px] text-sky-700 font-mono font-medium" id="cfg-custom-hint">当前: <strong id="cfg-current-limit-val">20</strong> 张</span>
+        </div>
+        <div class="batch-modal-preset-grid">
+          <button type="button" onclick="setModalConfigLimit(20)" class="cfg-limit-btn active" data-limit="20">20</button>
+          <button type="button" onclick="setModalConfigLimit(50)" class="cfg-limit-btn" data-limit="50">50</button>
+          <button type="button" onclick="setModalConfigLimit(100)" class="cfg-limit-btn" data-limit="100">100</button>
+          <button type="button" onclick="setModalConfigLimit(150)" class="cfg-limit-btn" data-limit="150">150</button>
+          <button type="button" onclick="setModalConfigLimit(200)" class="cfg-limit-btn" data-limit="200">200</button>
+        </div>
+
+        <!-- Custom Input -->
+        <div class="mt-1 flex items-center gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium">
+          <span class="text-slate-500">自定义输入:</span>
+          <input 
+            type="number" 
+            id="cfg-modal-custom-input" 
+            min="1" 
+            max="300" 
+            placeholder="1-300" 
+            oninput="onModalCustomLimitInput(this.value)"
+            class="flex-1 px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[#0f172a] font-bold text-center outline-none focus:border-sky-500"
+          />
+          <span class="text-slate-500">张</span>
+        </div>
+      </div>
+
+      <!-- Section 3: Bottom Full-Width Hero Button -->
+      <button 
+        id="cfg-modal-submit-btn"
+        type="button" 
+        onclick="confirmModalBatchFetch()" 
+        class="batch-modal-hero-btn"
+      >
+        <span>抓取下一批（<strong id="cfg-submit-count">20</strong> 张）</span>
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL: 角色一键抓取配置弹窗 (QUICK CHARACTER CRAWL MODAL)
+       ==================================================================== -->
+  <div id="modal-quick-crawl" class="batch-modal-backdrop hidden opacity-0" onclick="if(event.target === this) closeQuickCrawlModal()">
+    <div class="batch-modal-card scale-95" id="modal-quick-crawl-card">
+      
+      <!-- Modal Header with Character Avatar & Name -->
+      <div class="flex items-center justify-between border-b border-sky-100 pb-4">
+        <div class="flex items-center gap-3">
+          <div id="qc-avatar-container" class="w-12 h-12 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 shadow-sm">
+            <img id="qc-avatar-img" src="" class="w-full h-full object-cover" />
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="qc-char-name" class="text-base font-sans font-bold font-bold text-[#0f172a]">角色名</h3>
+              <span id="qc-game-badge" class="game-badge game-badge-blue_archive">蔚蓝档案</span>
+            </div>
+            <p id="qc-char-stats" class="text-[11px] text-slate-600 font-medium mt-0.5">历史候选: <strong class="font-mono text-sky-700">0</strong> 张 · 已收藏: <strong class="font-mono text-emerald-700">0</strong> 张</p>
+          </div>
+        </div>
+        <button onclick="closeQuickCrawlModal()" class="p-1.5 rounded-lg text-slate-500 hover:text-[#0f172a] hover:bg-slate-100 transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- 抓取数量选择 (Batch Count) -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <label class="text-xs text-slate-700 font-semibold">抓取数量</label>
+          <span class="text-[11px] text-sky-700 font-mono font-medium">计划获取: <strong id="qc-limit-display">50</strong> 张</span>
+        </div>
+        <div class="batch-modal-preset-grid">
+          <button type="button" onclick="setQuickCrawlLimit(20)" class="cfg-limit-btn" data-qc-limit="20">20</button>
+          <button type="button" onclick="setQuickCrawlLimit(50)" class="cfg-limit-btn active" data-qc-limit="50">50</button>
+          <button type="button" onclick="setQuickCrawlLimit(100)" class="cfg-limit-btn" data-qc-limit="100">100</button>
+          <button type="button" onclick="setQuickCrawlLimit(150)" class="cfg-limit-btn" data-qc-limit="150">150</button>
+          <button type="button" onclick="setQuickCrawlLimit(200)" class="cfg-limit-btn" data-qc-limit="200">200</button>
+        </div>
+
+        <!-- Custom Input -->
+        <div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium">
+          <span class="text-slate-500">自定义数量:</span>
+          <input 
+            type="number" 
+            id="qc-custom-limit" 
+            min="1" 
+            max="300" 
+            placeholder="1-300" 
+            oninput="onQuickCrawlCustomLimit(this.value)"
+            class="flex-1 px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[#0f172a] font-bold text-center outline-none focus:border-sky-500"
+          />
+          <span class="text-slate-500">张</span>
+        </div>
+      </div>
+
+      <!-- Quick Option: Remember Preference -->
+      <div class="flex items-center justify-between pt-1 text-xs font-mono text-slate-400">
+        <label class="flex items-center gap-2 cursor-pointer select-none">
+          <input type="checkbox" id="qc-remember-pref" class="rounded accent-sky-600" checked />
+          <span>记住选择</span>
+        </label>
+      </div>
+
+      <!-- Section 3: Dual Action Buttons -->
+      <div class="flex flex-col gap-2 pt-2">
+        <button 
+          id="qc-submit-btn"
+          type="button" 
+          onclick="executeQuickCrawl()" 
+          class="batch-modal-hero-btn w-full"
+        >
+          <i data-lucide="zap" class="w-4 h-4"></i>
+          <span>开始抓取</span>
+        </button>
+        
+        <button 
+          type="button" 
+          onclick="openDirectGalleryFromModal()" 
+          class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-[#0f172a] border border-slate-200 text-xs font-medium font-semibold transition-all flex items-center justify-center gap-1.5"
+        >
+          <i data-lucide="image" class="w-3.5 h-3.5"></i>
+          <span>查看画廊</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ====================================================================
+       MODAL: 游戏全量角色图鉴速抓弹窗 (GAME ROSTER SELECTOR MODAL)
+       ==================================================================== -->
+  <div id="modal-game-roster" class="batch-modal-backdrop hidden opacity-0" onclick="if(event.target === this) closeGameRosterModal()">
+    <div class="game-roster-modal-card scale-95" id="modal-game-roster-card">
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-sky-100 flex items-center justify-between bg-white/75 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+          <div id="roster-game-icon" class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center font-bold text-amber-600 text-lg shadow-sm"><i data-lucide="zap" class="w-5 h-5 text-amber-600"></i></div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="roster-modal-title" class="text-base sm:text-lg font-sans font-bold font-bold text-[#0f172a]">鸣潮 · 角色图鉴</h3>
+              <span id="roster-total-badge" class="px-2.5 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200 text-xs font-semibold"><span class="font-mono font-bold">25</span> 位角色</span>
+            </div>
+            <p class="text-xs text-slate-600 font-sans mt-0.5">点击角色可抓取图片或查看画廊</p>
+          </div>
+        </div>
+        <button onclick="closeGameRosterModal()" class="p-2 rounded-xl text-slate-500 hover:text-[#0f172a] hover:bg-slate-100 transition-colors">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Modal Search & Game Quick Switcher -->
+      <div class="p-3 sm:p-4 bg-sky-50/80 border-b border-sky-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto text-xs font-mono scrollbar-none">
+          <button onclick="switchRosterGame('wuthering_waves')" id="roster-tab-ww" class="game-tab-btn">鸣潮</button>
+          <button onclick="switchRosterGame('blue_archive')" id="roster-tab-ba" class="game-tab-btn">蔚蓝档案</button>
+          <button onclick="switchRosterGame('endfield')" id="roster-tab-endfield" class="game-tab-btn">终末地</button>
+        </div>
+        
+        <div class="relative w-full sm:w-64">
+          <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></i>
+          <input 
+            type="text" 
+            id="roster-search-input" 
+            placeholder="搜索角色名..." 
+            oninput="filterRosterCharacters(this.value)"
+            class="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-sky-200 text-xs text-[#0f172a] placeholder:text-slate-400 outline-none focus:border-sky-500 font-sans transition-colors shadow-sm"
+          />
+        </div>
+      </div>
+
+      <!-- Characters Grid in Modal -->
+      <div class="p-4 sm:p-5 overflow-y-auto max-h-[62vh] grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3.5" id="roster-chars-grid">
+        <!-- Loaded via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Toast Notification -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Mobile Bottom Navigation Dock -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 backdrop-blur-2xl border-t border-slate-200/80 text-slate-500 px-4 py-2 flex items-center justify-around text-[10px] font-semibold shadow-xl" style="padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));">
+    <button onclick="navigate('home')" id="mob-nav-home" class="mob-nav-btn active flex flex-col items-center gap-1 text-[#0284c7]">
+      <i data-lucide="compass" class="w-5 h-5"></i>
+      <span>首页</span>
+    </button>
+    <button onclick="navigate('characters')" id="mob-nav-characters" class="mob-nav-btn flex flex-col items-center gap-1 text-slate-500">
+      <i data-lucide="users" class="w-5 h-5"></i>
+      <span>角色库</span>
+    </button>
+    <button onclick="navigate('favorites')" id="mob-nav-favorites" class="mob-nav-btn flex flex-col items-center gap-1 text-slate-500">
+      <i data-lucide="heart" class="w-5 h-5"></i>
+      <span>收藏夹</span>
+    </button>
+    <button onclick="navigate('settings')" id="mob-nav-settings" class="mob-nav-btn flex flex-col items-center gap-1 text-slate-500">
+      <i data-lucide="settings" class="w-5 h-5"></i>
+      <span>设置</span>
+    </button>
+  </nav>
+
+  <!-- Instant Synchronous Lucide Icons Render (Renders all static HTML icons instantly on first parse) -->
+  <script>
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+
+  <!-- App Scripts -->
+  <script src="static/js/app.js?v=20260909_usr_v7"></script>
+</body>
+</html>

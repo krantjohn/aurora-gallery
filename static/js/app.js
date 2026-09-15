@@ -1816,6 +1816,7 @@ function renderSingleImageCard(img, imgIdx, batchNum, isAboveFold = false, isLiv
   const imgSource = img.original_source || 'Pixiv';
   const sizeMb = img.file_size ? (img.file_size / (1024*1024)).toFixed(2) + ' MB' : '高清';
   const resText = img.width ? `${img.width} × ${img.height}` : '原图';
+  const ratingTag = '';
 
   // Compute exact aspect ratio to prevent ANY layout shift ("挤开")
   const aspectW = (img.width && img.width > 0) ? img.width : 3;
@@ -3128,49 +3129,71 @@ function renderRosterCharacters() {
   }
 
   container.innerHTML = list.map((c, cIdx) => {
-    const fallbackAvatar = `/static/avatars/${c.slug}.svg`;
+    const fallbackAvatar = `${API_BASE}/static/avatars/${c.slug}.svg`;
     const avatarSrc = c.avatar_url ? getMediaUrl(c.avatar_url) : fallbackAvatar;
+    const isCrawled = Boolean(c.has_crawled || c.is_crawled || (c.total_candidates && c.total_candidates > 0));
 
     return `
       <div 
         onclick="openQuickCrawlModal('${c.name}', event)"
-        class="roster-char-item group relative stagger-item endfield-sheen-wrap"
+        class="roster-char-card roster-char-item group relative stagger-item endfield-sheen-wrap"
         style="--stagger-i: ${cIdx % 25};"
       >
-        <div class="w-full aspect-square rounded-xl overflow-hidden bg-slate-100 relative border border-slate-200 flex items-center justify-center shadow-sm">
+        <div class="roster-char-card-media relative overflow-hidden bg-slate-100 border border-slate-200 shadow-sm">
           <img 
             src="${avatarSrc}" 
             alt="${c.name}" 
             loading="lazy"
             onerror="this.src='${fallbackAvatar}'"
-            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" 
+            class="group-hover:scale-105 transition-transform duration-200" 
           />
-          ${c.is_crawled ? `
-            <div class="absolute top-1.5 left-1.5 z-10">
-              <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-white font-bold text-[10px] font-mono shadow-sm">
-                已收录
-              </span>
+          ${isCrawled ? `
+            <div class="roster-badge-crawled">
+              <i data-lucide="check-circle" class="w-3 h-3 text-white"></i>
+              <span>${c.total_candidates > 0 ? `${c.total_candidates}图` : '已收录'}</span>
             </div>
-          ` : ''}
+          ` : `
+            <div class="roster-badge-uncrawled">
+              <i data-lucide="sparkles" class="w-3 h-3 text-sky-500"></i>
+              <span>未收录</span>
+            </div>
+          `}
         </div>
 
-        <div class="flex flex-col gap-1">
-          <div class="flex items-center justify-between">
-            <h4 class="text-xs font-sans font-bold font-bold text-[#0f172a] group-hover:text-sky-600 transition-colors truncate">${c.name}</h4>
+        <div class="roster-char-card-body flex flex-col gap-1.5 shrink-0 pt-1">
+          <div class="flex items-center justify-between gap-1">
+            <h4 class="text-xs sm:text-sm font-sans font-bold text-[#0f172a] group-hover:text-sky-600 transition-colors truncate tracking-tight">${c.name}</h4>
+            <span class="text-[9px] sm:text-[10px] font-mono text-slate-400 font-bold shrink-0 uppercase tracking-tight">${c.slug || ''}</span>
           </div>
 
-          <div class="flex items-center justify-between text-[10px] font-mono">
-            ${c.is_crawled ? `
-              <span class="text-emerald-700 font-bold">候选: ${c.total_candidates}</span>
+          <div class="pt-1.5 flex items-center justify-between gap-1.5 border-t border-slate-100 text-[10px] font-mono shrink-0 mt-0.5">
+            ${isCrawled ? `
               <button 
+                type="button"
                 onclick="event.stopPropagation(); closeGameRosterModal(); openCharacterGallery('${c.name}')" 
-                class="text-[10px] text-sky-600 hover:underline cursor-pointer font-bold"
+                class="roster-action-btn-gallery flex-1 flex items-center justify-center gap-1 py-1"
+                title="进入画廊"
               >
-                看画廊 →
+                <i data-lucide="image" class="w-3 h-3 text-sky-600"></i>
+                <span class="font-bold text-[10.5px]">画廊</span>
+              </button>
+              <button 
+                type="button"
+                onclick="event.stopPropagation(); openQuickCrawlModal('${c.name}', event)"
+                class="roster-action-btn-more py-1 px-2"
+                title="抓取新原画"
+              >
+                <i data-lucide="zap" class="w-3 h-3"></i>
+                <span class="text-[10px]">速抓</span>
               </button>
             ` : `
-              <span class="text-slate-500">未收录</span>
-              <span class="text-sky-600 font-bold">点击抓取</span>
+              <button 
+                type="button"
+                class="roster-action-btn-primary py-1 font-bold w-full"
+              >
+                <i data-lucide="zap" class="w-3 h-3"></i>
+                <span>点击抓取</span>
+              </button>
             `}
           </div>
         </div>
@@ -4255,11 +4278,6 @@ function initApp() {
   loadCharactersList();
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initApp);
-} else {
-  initApp();
-}
 
 
 // ==========================================================================
@@ -5073,4 +5091,11 @@ async function deleteAdminUser(userId, username) {
     showToast('删除失败: ' + e.message, 'error');
   }
 }
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+
 

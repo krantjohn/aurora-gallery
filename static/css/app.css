@@ -560,7 +560,8 @@ select option:checked {
 }
 
 /* Character Card in Roster Modal - Luminous Crystal Anime Card Layout */
-.roster-char-card {
+.roster-char-card,
+.roster-char-item {
   background: rgba(255, 255, 255, 0.94) !important;
   border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
   border-radius: 18px !important;
@@ -568,7 +569,7 @@ select option:checked {
   display: flex !important;
   flex-direction: column !important;
   height: auto !important;
-  min-height: 235px !important;
+  min-height: 220px !important;
   gap: 8px !important;
   cursor: pointer !important;
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
@@ -579,16 +580,21 @@ select option:checked {
   color: #0f172a !important;
 }
 
+.roster-char-card:hover,
+.roster-char-item:hover {
+  border-color: rgba(56, 189, 248, 0.8) !important;
+  transform: translateY(-2px) scale(1.015) !important;
+  box-shadow: 0 12px 28px rgba(2, 132, 199, 0.16), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
 
-
-.roster-char-card:active {
+.roster-char-card:active,
+.roster-char-item:active {
   transform: translateY(-1px) scale(0.98) !important;
 }
 
 /* Universal 1:1 Aspect Ratio Media Container - Never Collapses */
 .roster-char-card-media {
   width: 100% !important;
-  aspect-ratio: 1 / 1 !important;
   position: relative !important;
   border-radius: 12px !important;
   overflow: hidden !important;
@@ -600,7 +606,18 @@ select option:checked {
   box-sizing: border-box !important;
 }
 
+/* Bulletproof 100% 1:1 Square Ratio using pseudo-element hack (Blink/WebKit bulletproof) */
+.roster-char-card-media::before {
+  content: "" !important;
+  display: block !important;
+  padding-top: 100% !important;
+  pointer-events: none !important;
+}
+
 .roster-char-card-media img {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
   width: 100% !important;
   height: 100% !important;
   display: block !important;
@@ -609,13 +626,20 @@ select option:checked {
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
-
+.roster-char-card:hover .roster-char-card-media img,
+.roster-char-item:hover .roster-char-card-media img {
+  transform: scale(1.05) !important;
+}
 
 .roster-char-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+  min-height: 52px !important;
+  box-sizing: border-box !important;
 }
 
 .roster-badge-crawled {
@@ -1031,6 +1055,8 @@ select option:checked {
   box-shadow: 0 2px 10px rgba(16, 185, 129, 0.25) !important;
 }
 
+
+
 .batch-modal-preset-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -1123,9 +1149,10 @@ select option:checked {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 
-  .roster-char-card {
-    min-height: 200px !important;
-    padding: 8px !important;
+  .roster-char-card,
+  .roster-char-item {
+    min-height: 255px !important;
+    padding: 8px 8px 12px 8px !important;
     border-radius: 14px !important;
   }
 
@@ -1273,12 +1300,18 @@ select option:checked {
   }
 
   /* Cards on mobile */
-  .roster-char-card {
-    min-height: unset !important;
-    padding: 8px !important;
+  .roster-char-card,
+  .roster-char-item {
+    min-height: 255px !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 8px 8px 12px 8px !important;
     border-radius: 14px !important;
     gap: 6px !important;
     box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08) !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
   }
 
   .roster-char-card-media {
@@ -1302,18 +1335,27 @@ select option:checked {
   }
 
   .roster-action-btn-primary {
-    padding: 7px 0 !important;
+    padding: 6px 0 !important;
     font-size: 11px !important;
+    min-height: 28px !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
   }
 
   .roster-action-btn-gallery {
-    padding: 6px 4px !important;
-    font-size: 11px !important;
+    padding: 5px 4px !important;
+    font-size: 10.5px !important;
+    min-height: 28px !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
   }
 
   .roster-action-btn-more {
-    padding: 6px 7px !important;
-    font-size: 11px !important;
+    padding: 5px 7px !important;
+    font-size: 10.5px !important;
+    min-height: 28px !important;
+    flex-shrink: 0 !important;
+    box-sizing: border-box !important;
   }
 }
 
@@ -1617,6 +1659,8 @@ button, a, input, select, textarea,
   border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
   border-radius: 18px !important;
   padding: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04) !important;
   transition: transform 0.25s var(--ease-endfield), box-shadow 0.25s var(--ease-endfield), border-color 0.2s ease !important;
   cursor: pointer;

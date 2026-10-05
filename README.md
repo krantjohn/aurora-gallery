@@ -5,11 +5,15 @@
 ### 二次元高清壁纸与官方立绘聚合管理系统
 **A Modern, Responsive, Self-Hosted Anime Wallpaper & Character Art Gallery Curator**
 
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org)
-[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
-[![Content](https://img.shields.io/badge/Content-SFW%20Strict-emerald?style=flat-square)](#-内容合规与免责声明)
+<p align="center">
+  <a href="README_EN.md"><img src="https://img.shields.io/badge/Language-English-blue?style=flat-square" alt="English Documentation"></a>
+  <a href="README.md"><img src="https://img.shields.io/badge/语言-简体中文-red?style=flat-square" alt="中文文档"></a>
+  <a href="https://fastapi.tiangolo.com"><img src="https://img.shields.io/badge/FastAPI-0.115+-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"></a>
+  <a href="https://python.org"><img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"></a>
+  <a href="https://tailwindcss.com"><img src="https://img.shields.io/badge/TailwindCSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="TailwindCSS"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License"></a>
+  <a href="#-内容合规与免责声明"><img src="https://img.shields.io/badge/Content-SFW%20Strict-emerald?style=flat-square" alt="Content"></a>
+</p>
 
 [✨ 功能特性](#-核心特性) •
 [🚀 快速部署](#-快速上手) •
@@ -72,8 +76,8 @@
    docker-compose up -d
    ```
 
-4. **访问系统**  
-   在浏览器中打开：`http://localhost:8088`  
+4. **访问系统**
+   在浏览器中打开：`http://localhost:8088`
    - 默认管理员账号：`admin`
    - 默认初始密码：`admin123`（初次登录后请在设置面板中立即修改）
 
@@ -89,7 +93,7 @@
 
    # 创建 Python 虚拟环境
    python3 -m venv venv
-   source venv/bin/activate  # Windows 用户运行: venv\Scripts\activate
+   source venv/bin/activate  # Windows 用户运行: venv\Scriptsctivate
 
    # 安装依赖
    pip install --upgrade pip

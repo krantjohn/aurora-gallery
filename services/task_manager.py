@@ -241,7 +241,7 @@ class TaskManager:
     def create_task(self, character_name: str, limit: int = 100, rating: str = "sfw", user_id: Optional[int] = 1) -> str:
         task_id = str(uuid.uuid4())[:8]
         clean_name = character_name.strip()
-        char_id, current_page = self.get_or_create_character(clean_name, rating="sfw", user_id=user_id)
+        char_id, current_page = self.get_or_create_character(clean_name, rating=rating, user_id=user_id)
 
         conn = get_connection()
         try:
@@ -253,18 +253,19 @@ class TaskManager:
 
             conn.execute("""
                 INSERT INTO tasks (id, character_name, character_id, user_id, rating, status, progress_current, progress_total, progress_message)
-                VALUES (?, ?, ?, ?, 'sfw', 'queued', 0, ?, ?)
-            """, (task_id, clean_name, char_id, user_id, limit, f"第 {batch_num} 批任务已进入队列"))
+                VALUES (?, ?, ?, ?, ?, 'queued', 0, ?, ?)
+            """, (task_id, clean_name, char_id, user_id, rating, limit, f"第 {batch_num} 批任务已进入队列"))
         finally:
             conn.close()
 
         self.task_controls[task_id] = "running"
-        task = asyncio.create_task(self._run_task_pipeline(task_id, clean_name, char_id, limit, current_page, "sfw", batch_num, user_id))
+        task = asyncio.create_task(self._run_task_pipeline(task_id, clean_name, char_id, limit, current_page, rating, batch_num, user_id))
         self.active_tasks[task_id] = task
 
         return task_id
 
     async def _run_task_pipeline(self, task_id: str, character_name: str, character_id: int, limit: int, start_page: int, rating: str = "sfw", batch_num: int = 1, user_id: Optional[int] = 1):
+        rating_label = "全年龄" if rating == "sfw" else ("全年龄" if not rating else rating)
         logger.info(f"Starting pipeline for task {task_id} (user={user_id}) - Character: {character_name}, Batch #{batch_num}, Limit: {limit}, Start Page: {start_page}")
         self.update_task_db(task_id, status="searching", progress_message=f"正在按热度检索第 {batch_num} 批原画 (起始第 {start_page} 页)...")
 

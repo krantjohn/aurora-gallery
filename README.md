@@ -169,8 +169,8 @@ graph TD
 
 | 环境变量 | 默认值 | 说明 |
 | :--- | :--- | :--- |
-| `SERVER_HOST` | `0.0.0.0` | 监听网络接口 |
-| `SERVER_PORT` | `8088` | HTTP 服务端口 |
+| `HOST` | `0.0.0.0` | 监听网络接口（`config.py` 读取 `HOST`） |
+| `PORT` | `8088` | HTTP 服务端口（`config.py` 与 `docker-compose.yml` 实际使用 `PORT`） |
 | `ANIME_DATA_DIR` | `/data/anime-gallery` | 本地媒体与数据库持久化挂载根目录 |
 | `SECRET_KEY` / 鉴权配置 | - | 用于生成 JWT Token 的密钥（详见 `api/auth.py` 与 `config.py`，首次部署请设置强随机值） |
 | `DEFAULT_SEARCH_LIMIT` | `100` | 单次任务默认请求图片数（代码默认值见 `config.py`） |

@@ -112,6 +112,23 @@
 
 ---
 
+
+## 🖥️ 使用说明与访问入口
+
+1. 按上文「快速上手」启动服务后，在浏览器访问 `http://localhost:8088`（远程服务器请将 `localhost` 替换为服务器 IP 或域名）。
+2. **登录与账号**：系统具备多用户与权限隔离体系（路由见 `api/auth.py`、`api/google_auth.py`），首次部署后请在登录页注册/登录管理员账号，并在 `.env` 中配置好加密密钥。
+3. **检索与抓取**：在画廊页输入角色名、作品名或标签发起检索，后端会并行聚合多个图站数据源（`providers/` 内置 Danbooru、Safebooru、Yande.re、Pixiv、Zerochan、Twitter、Google Photos 等，以界面实际启用项为准），并在入库时通过感知哈希（pHash）自动去除高相似图片。
+4. **收藏与管理**：支持图片灯箱预览、收藏夹整理、角色分类浏览与存储统计查看（对应接口前缀 `/api/images`、`/api/characters`、`/api/storage`、`/api/tasks`）。
+5. **内容安全**：默认启用 SFW 过滤，请勿用于商业用途或分发违规内容。
+
+### 效果展示
+
+> 当前仓库未附带后台界面截图，以下为仓库自带的内置壁纸/背景素材预览（`static/wallpapers/`）：
+
+| 预览素材 A | 预览素材 B |
+| :---: | :---: |
+| ![预览素材 A](static/wallpapers/amiya_preview.jpg) | ![预览素材 B](static/wallpapers/arona_preview.jpg) |
+
 ## 🛠️ 技术架构
 
 ```mermaid
@@ -155,8 +172,8 @@ graph TD
 | `SERVER_HOST` | `0.0.0.0` | 监听网络接口 |
 | `SERVER_PORT` | `8088` | HTTP 服务端口 |
 | `ANIME_DATA_DIR` | `/data/anime-gallery` | 本地媒体与数据库持久化挂载根目录 |
-| `API_SECRET_KEY` | - | 用于生成 JWT Token 的加密盐值 |
-| `DEFAULT_SEARCH_LIMIT` | `50` | 单次任务默认请求图片数 |
+| `SECRET_KEY` / 鉴权配置 | - | 用于生成 JWT Token 的密钥（详见 `api/auth.py` 与 `config.py`，首次部署请设置强随机值） |
+| `DEFAULT_SEARCH_LIMIT` | `100` | 单次任务默认请求图片数（代码默认值见 `config.py`） |
 | `MAX_SEARCH_LIMIT` | `300` | 单次抓取最大上限 |
 | `PIXIV_REFRESH_TOKEN` | (可选) | 若需要使用 Pixiv 官方源，可在此配置 Refresh Token |
 
